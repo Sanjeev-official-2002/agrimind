@@ -1,0 +1,6 @@
+﻿.venv/
+data/raw/
+*.duckdb
+.env
+__pycache__/
+mlruns/
