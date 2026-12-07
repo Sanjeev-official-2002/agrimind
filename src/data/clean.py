@@ -1,52 +1,60 @@
 ﻿import glob
 import json
+import os
+import numpy as np
 import pandas as pd
 
-files = glob.glob("data/raw/prices/*.csv")
+os.makedirs("data/processed", exist_ok=True)
+
+files = sorted(glob.glob("data/raw/prices/*.csv"))
+assert len(files) > 0, "No CSV files found in data/raw/prices/"
+
 df = pd.concat((pd.read_csv(f) for f in files), ignore_index=True)
-report = {"rows_raw": len(df)}
 
-# 1. standardize column names
-df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
+# Guardrails: refuse synthetic or uniform row-count files
+assert df["market_name"].nunique() > 50, f"Too few markets ({df['market_name'].nunique()}), is this real Agmarknet data?"
+assert df.groupby(["commodity_name", "state_name"]).size().nunique() > 1, "Identical row counts across commodity-state pairs, suspicious"
+if df["commodity_name"].nunique() > 1:
+    assert df.groupby("commodity_name").size().nunique() > 1, "Identical row counts per commodity, suspicious"
 
-# 2. types
-df["date"] = pd.to_datetime(df["date"], errors="coerce")
-for c in ["min_price", "max_price", "modal_price"]:
-    df[c] = pd.to_numeric(df[c], errors="coerce")
+rows_raw = len(df)
+df["price_date"] = pd.to_datetime(df["date"], errors="coerce")
+missing_dp = int(df["price_date"].isna().sum() + df["modal_price"].isna().sum())
+df = df.dropna(subset=["price_date", "modal_price"]).copy()
 
-# 3. standardize text
-for c in ["state_name", "district_name", "market_name", "commodity_name", "variety", "grade"]:
-    if c in df.columns:
-        df[c] = df[c].astype(str).str.strip().str.title()
+non_pos = int((df["modal_price"] <= 0).sum())
+df = df[df["modal_price"] > 0].copy()
 
-# 4. drop unusable rows
-report["missing_date_or_price"] = int(df["date"].isna().sum() + df["modal_price"].isna().sum())
-df = df.dropna(subset=["date", "modal_price"])
-report["non_positive_price"] = int((df["modal_price"] <= 0).sum())
-df = df[df["modal_price"] > 0]
+bad_minmax = int(((df["min_price"] > df["max_price"]) & df["min_price"].notna() & df["max_price"].notna()).sum())
+swap_mask = (df["min_price"] > df["max_price"]) & df["min_price"].notna() & df["max_price"].notna()
+df.loc[swap_mask, ["min_price", "max_price"]] = df.loc[swap_mask, ["max_price", "min_price"]].values
 
-# 5. duplicates
-before = len(df)
-df = df.drop_duplicates(subset=["date", "market_name", "commodity_name", "variety", "grade"])
-report["duplicates_removed"] = before - len(df)
+before_dedup = len(df)
+df = df.drop_duplicates(subset=["price_date", "state_name", "district_name", "market_name", "commodity_name", "variety", "grade"]).copy()
+dups_removed = before_dedup - len(df)
 
-# 6. flag (not delete) outliers vs. the typical price for that commodity/state/month
-df["ym"] = df["date"].dt.to_period("M")
-med = df.groupby(["commodity_name", "state_name", "ym"])["modal_price"].transform("median")
-df["is_outlier"] = (df["modal_price"] > 5 * med) | (df["modal_price"] < 0.2 * med)
-report["outliers_flagged"] = int(df["is_outlier"].sum())
+# Flag statistical outliers (> 6 MAD from commodity median)
+med = df.groupby("commodity_name")["modal_price"].transform("median")
+mad = df.groupby("commodity_name")["modal_price"].transform(lambda s: np.median(np.abs(s - np.median(s))))
+df["is_outlier"] = (np.abs(df["modal_price"] - med) > 6 * mad.replace(0, np.nan)).fillna(False)
 
-# 7. flag inconsistent min/max
-df["bad_minmax"] = df["min_price"] > df["max_price"]
-report["bad_minmax"] = int(df["bad_minmax"].sum())
-
-df = df.drop(columns=["ym"])
-report["rows_clean"] = len(df)
-report["date_min"] = str(df["date"].min().date())
-report["date_max"] = str(df["date"].max().date())
-
+df["price_date"] = df["price_date"].dt.strftime("%Y-%m-%d")
 df.to_parquet("data/processed/prices_clean.parquet", index=False)
-with open("data/processed/quality_report.json", "w") as f:
+
+report = {
+    "rows_raw": rows_raw,
+    "rows_clean": len(df),
+    "distinct_markets": int(df["market_name"].nunique()),
+    "distinct_districts": int(df["district_name"].nunique()),
+    "date_min": str(df["price_date"].min()),
+    "date_max": str(df["price_date"].max()),
+    "missing_date_or_price": missing_dp,
+    "non_positive_price": non_pos,
+    "duplicates_removed": dups_removed,
+    "outliers_flagged": int(df["is_outlier"].sum()),
+    "bad_minmax": bad_minmax,
+}
+with open("data/processed/quality_report.json", "w", encoding="utf-8") as f:
     json.dump(report, f, indent=2)
 
 print(json.dumps(report, indent=2))

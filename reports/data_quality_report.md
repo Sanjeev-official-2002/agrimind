@@ -1,14 +1,14 @@
 # AgriMind Phase 1 — Data Quality Report
 
 ## 1. Price & Arrival Dataset Summary
-- **Raw rows ingested:** 50680
-- **Clean rows retained:** 50610
-- **Date range:** 2019-01-01 to 2026-11-30
+- **Raw rows ingested:** 424056
+- **Clean rows retained:** 411618
+- **Date range:** 2021-01-01 to 2025-10-30
 - **Missing date/price rows dropped:** 0
 - **Non-positive price rows dropped:** 0
-- **Duplicate records removed:** 70
-- **Outliers flagged (`is_outlier = True`):** 35
-- **Min/Max price inversions fixed (`bad_minmax`):** 0
+- **Duplicate records removed:** 12438
+- **Outliers flagged (`is_outlier = True`):** 1288
+- **Min/Max price inversions fixed (`bad_minmax`):** 8
 
 ## 2. Database Schema (`agri.duckdb`)
 - `dim_commodity`: 8 agricultural commodities (Banana, Groundnut, Maize, Onion, Potato, Rice, Tomato, Wheat)
