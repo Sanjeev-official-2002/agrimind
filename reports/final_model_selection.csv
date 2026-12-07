@@ -1,0 +1,7 @@
+commodity,state,selected_model,naive_val_2024,winner_val_2024,naive_test_2025,winner_test_2025
+Onion,Karnataka,lgbm_v2_extra_lags,14.5,10.0,14.6,15.9
+Onion,Maharashtra,arima,20.4,18.4,17.1,17.0
+Potato,Karnataka,arima,5.3,4.8,6.7,6.4
+Potato,Maharashtra,arima,6.7,5.7,7.8,4.6
+Tomato,Karnataka,arima,36.2,29.3,32.4,35.8
+Tomato,Maharashtra,naive,34.6,34.6,27.9,27.9
