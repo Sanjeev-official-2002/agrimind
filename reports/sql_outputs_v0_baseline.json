@@ -1,0 +1,790 @@
+[
+  {
+    "id": "E01",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(*) AS total_rows FROM fact_prices;",
+    "rows": [
+      [
+        "411618"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E02",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT DISTINCT commodity_name FROM dim_commodity ORDER BY commodity_name;",
+    "rows": [
+      [
+        "Onion"
+      ],
+      [
+        "Potato"
+      ],
+      [
+        "Tomato"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E03",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT DISTINCT state FROM dim_location",
+    "reason": "",
+    "rows": [
+      [
+        "Tamil Nadu"
+      ],
+      [
+        "Karnataka"
+      ],
+      [
+        "Maharashtra"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E04",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(DISTINCT location_id) FROM dim_location",
+    "reason": "",
+    "rows": [
+      [
+        453.0
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E05",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT MIN(price_date) AS earliest_price_date, MAX(price_date) AS latest_price_date FROM fact_prices",
+    "reason": "",
+    "rows": [
+      [
+        "2021-01-01",
+        "2025-10-30"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E06",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(*) AS outlier_count FROM fact_prices WHERE is_outlier = TRUE;",
+    "rows": [
+      [
+        "1288"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E07",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal_price\nFROM fact_prices f\nJOIN dim_commodity c ON f.commodity_id = c.commodity_id\nWHERE c.commodity_name = 'Tomato'\nAND YEAR(f.price_date) = 2024",
+    "reason": "",
+    "rows": [
+      [
+        3089.99
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E08",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT MAX(f.modal_price) AS max_modal_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND NOT f.is_outlier;",
+    "rows": [
+      [
+        "9500.0"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E09",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT MIN(f.min_price) AS min_recorded_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Karnataka' AND NOT f.is_outlier;",
+    "rows": [
+      [
+        "20.0"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E10",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(DISTINCT market) AS ka_markets FROM dim_location WHERE state = 'Karnataka';",
+    "rows": [
+      [
+        "66"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E11",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(DISTINCT district) AS mh_districts FROM dim_location WHERE state = 'Maharashtra';",
+    "rows": [
+      [
+        "25"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E12",
+    "difficulty": "easy",
+    "status": "error",
+    "sql": "WITH rainfall AS (\n  SELECT state, YEAR(price_date) AS year, MONTH(price_date) AS month, rain_mm\n  FROM fact_rainfall\n  WHERE state = 'Karnataka'\n)\nSELECT ROUND(SUM(rain_mm), 2) AS total_rainfall\nFROM rainfall\nWHERE year = 2024",
+    "reason": "Binder Error: Referenced column \"price_date\" not found in FROM clause!\nCandidate bindings: \"rain_mm\"\n\nLINE 2:   SELECT state, YEAR(price_date) AS year, MONTH(price_date) AS month, rain_mm\n                             ^^^^^^^^^^",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "E13",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(*) AS tn_records FROM fact_prices f JOIN dim_location l ON f.location_id = l.location_id WHERE l.state = 'Tamil Nadu';",
+    "rows": [
+      [
+        "200400"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E14",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT MIN(price_date) FROM fact_prices WHERE location_id IN ( SELECT location_id FROM dim_location WHERE state = 'Tamil Nadu' )",
+    "reason": "",
+    "rows": [
+      [
+        "2023-08-17"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "E15",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_potato_mh_2025 FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Maharashtra' AND EXTRACT(YEAR FROM f.price_date) = 2025 AND NOT f.is_outlier;",
+    "rows": [
+      [
+        "1588.18"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "M01",
+    "difficulty": "medium",
+    "status": "error",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal_price, d.commodity_name FROM fact_prices f JOIN dim_commodity d ON f.commodity_id = d.commodity_id GROUP BY f.commodity_id ORDER BY avg_modal_price DESC",
+    "reason": "Binder Error: column \"commodity_name\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"commodity_name\") if the exact value of \"commodity_name\" is not important.\n\nLINE 1: SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal_price, d.commodity_name FROM fact_prices f JOIN dim_commodity d...\n                                                                ^^^^^^^^^^^^^^^^",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "M02",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal_price\nFROM fact_prices f\nJOIN dim_location l ON f.location_id = l.location_id\nJOIN dim_commodity c ON f.commodity_id = c.commodity_id\nWHERE c.commodity_name = 'Onion'\n  AND l.state = 'Maharashtra'\n  AND YEAR(f.price_date) BETWEEN 2021 AND 2025",
+    "reason": "",
+    "rows": [
+      [
+        1681.14
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "M03",
+    "difficulty": "medium",
+    "status": "error",
+    "sql": "SELECT \n  d.district, \n  ROUND(AVG(fp.modal_price), 2) AS avg_modal_price\nFROM \n  fact_prices fp\n  JOIN dim_location d ON fp.location_id = d.location_id\n  JOIN dim_commodity c ON fp.commodity_id = c.commodity_id\nWHERE \n  fp.price_date >= '2024-01-01'\n  AND fp.price_date < '2025-01-01'\n  AND fp.commodity_name = 'Tomato'\n  AND d.state = 'Karnataka'\nGROUP BY \n  d.district\nORDER BY \n  avg_modal_price DESC\nLIMIT 5",
+    "reason": "Binder Error: Table \"fp\" does not have a column named \"commodity_name\"\n\nCandidate bindings: : \"commodity_id\"\n\nLINE 11:   AND fp.commodity_name = 'Tomato'\n               ^^^^^^^^^^^^^^^^^",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "M04",
+    "difficulty": "medium",
+    "status": "error",
+    "sql": "SELECT location_id, SUM(arrival_qty) FROM fact_prices WHERE commodity_id = 2 AND state = 'Maharashtra' AND YEAR(price_date) = 2024 AND NOT is_outlier GROUP BY location_id ORDER BY SUM(arrival_qty) DESC LIMIT 5",
+    "reason": "Binder Error: Referenced column \"state\" not found in FROM clause!\nCandidate bindings: \"is_outlier\", \"grade\", \"variety\"\n\nLINE 1: ..., SUM(arrival_qty) FROM fact_prices WHERE commodity_id = 2 AND state = 'Maharashtra' AND YEAR(price_date) = 2024 AND NOT...\n                                                                          ^^^^^",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "M05",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) \nFROM fact_prices f \nJOIN dim_location l ON f.location_id = l.location_id \nJOIN dim_commodity c ON f.commodity_id = c.commodity_id \nWHERE c.commodity_name = 'Tomato' \n  AND l.state = 'Karnataka' \n  AND YEAR(f.price_date) = 2023",
+    "reason": "",
+    "rows": [
+      [
+        2161.9
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "M06",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT l.state, ROUND(AVG(f.modal_price), 2) AS avg_modal_2024 FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND EXTRACT(YEAR FROM f.price_date) = 2024 AND NOT f.is_outlier GROUP BY l.state ORDER BY avg_modal_2024 DESC;",
+    "rows": [
+      [
+        "Tamil Nadu",
+        "4924.11"
+      ],
+      [
+        "Karnataka",
+        "2398.05"
+      ],
+      [
+        "Maharashtra",
+        "2159.35"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "M07",
+    "difficulty": "medium",
+    "status": "error",
+    "sql": "SELECT \n  f.state, \n  YEAR(f.price_date) AS year, \n  COUNT(DISTINCT f.location_id) AS num_price_records\nFROM \n  fact_prices f\nGROUP BY \n  f.state, \n  YEAR(f.price_date)\nORDER BY \n  f.state, \n  YEAR(f.price_date)",
+    "reason": "Binder Error: Table \"f\" does not have a column named \"state\"\n\nCandidate bindings: : \"grade\"\n\nLINE 8:   f.state, \n          ^^^^^^^",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "M08",
+    "difficulty": "medium",
+    "status": "error",
+    "sql": "WITH monthly_rainfall AS (\n  SELECT \n    state, \n    YEAR(price_date) AS year, \n    MONTH(price_date) AS month, \n    rain_mm AS rainfall\n  FROM \n    fact_rainfall\n  WHERE \n    state = 'Maharashtra'\n  UNION ALL\n  SELECT \n    state, \n    YEAR(price_date) AS year, \n    MONTH(price_date) AS month, \n    modal_price AS rainfall\n  FROM \n    fact_prices\n  WHERE \n    state = 'Maharashtra' AND NOT is_outlier\n)\nSELECT \n  MAX(month) AS highest_rainfall_month\nFROM \n  monthly_rainfall\nWHERE \n  year = 2023",
+    "reason": "Binder Error: Referenced column \"price_date\" not found in FROM clause!\nCandidate bindings: \"rain_mm\"\n\nLINE 4:     YEAR(price_date) AS year, \n                 ^^^^^^^^^^",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "M09",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT f.variety, COUNT(*) AS cnt FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' GROUP BY f.variety ORDER BY cnt DESC LIMIT 5;",
+    "rows": [
+      [
+        "All",
+        "68133"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "M10",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT \n  ROUND(AVG(f.max_price - f.min_price), 2) AS avg_daily_price_spread,\n  dc.commodity_name\nFROM \n  fact_prices f\n  JOIN dim_commodity dc ON f.commodity_id = dc.commodity_id\nWHERE \n  YEAR(f.price_date) = 2024\n  AND NOT f.is_outlier\nGROUP BY \n  dc.commodity_name",
+    "reason": "",
+    "rows": [
+      [
+        697.42,
+        "Tomato"
+      ],
+      [
+        1100.83,
+        "Onion"
+      ],
+      [
+        669.83,
+        "Potato"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "M11",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT \n  d.district, \n  COUNT(f.location_id) as num_records\nFROM \n  fact_prices f\n  JOIN dim_location d ON f.location_id = d.location_id\n  JOIN dim_commodity c ON f.commodity_id = c.commodity_id\nWHERE \n  c.commodity_name = 'Tomato' \n  AND f.price_date >= '2024-01-01' \n  AND d.state = 'Tamil Nadu'\nGROUP BY \n  d.district\nORDER BY \n  num_records DESC\nLIMIT 5",
+    "reason": "",
+    "rows": [
+      [
+        "Coimbatore",
+        5352.0
+      ],
+      [
+        "Kancheepuram",
+        4573.0
+      ],
+      [
+        "Salem",
+        4264.0
+      ],
+      [
+        "Vellore",
+        3798.0
+      ],
+      [
+        "Virudhunagar",
+        3568.0
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "M12",
+    "difficulty": "medium",
+    "status": "error",
+    "sql": "WITH annual_rainfall AS (\n  SELECT \n    state,\n    YEAR(price_date) AS year,\n    MONTH(price_date) AS month,\n    SUM(rain_mm) AS total_rainfall\n  FROM \n    fact_rainfall\n  GROUP BY \n    state, YEAR(price_date), MONTH(price_date)\n)\nSELECT \n  state,\n  year,\n  ROUND(SUM(total_rainfall), 2) AS total_rainfall\nFROM \n  annual_rainfall\nWHERE \n  year = 2024\nGROUP BY \n  state, year",
+    "reason": "Binder Error: Referenced column \"price_date\" not found in FROM clause!\nCandidate bindings: \"rain_mm\"\n\nLINE 10:     state, YEAR(price_date), MONTH(price_date)\n                         ^^^^^^^^^^",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "M13",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT \n  d.location_id, \n  d.market, \n  COUNT(DISTINCT f.commodity_id) AS num_commodities\nFROM \n  fact_prices f\n  JOIN dim_location d ON f.location_id = d.location_id\n  JOIN dim_commodity c ON f.commodity_id = c.commodity_id\nWHERE \n  f.price_date >= '2024-01-01' \n  AND f.price_date <= '2024-12-31' \n  AND d.state = 'Karnataka'\nGROUP BY \n  d.location_id, \n  d.market\nHAVING \n  COUNT(DISTINCT f.commodity_id) = 3",
+    "reason": "",
+    "rows": [
+      [
+        49.0,
+        "Market_772",
+        3.0
+      ],
+      [
+        56.0,
+        "Market_123",
+        3.0
+      ],
+      [
+        18.0,
+        "Market_770",
+        3.0
+      ],
+      [
+        7.0,
+        "Market_773",
+        3.0
+      ],
+      [
+        48.0,
+        "Market_771",
+        3.0
+      ],
+      [
+        32.0,
+        "Market_756",
+        3.0
+      ],
+      [
+        45.0,
+        "Market_514",
+        3.0
+      ],
+      [
+        62.0,
+        "Market_781",
+        3.0
+      ],
+      [
+        50.0,
+        "Market_121",
+        3.0
+      ],
+      [
+        66.0,
+        "Market_858",
+        3.0
+      ],
+      [
+        22.0,
+        "Market_737",
+        3.0
+      ],
+      [
+        10.0,
+        "Market_109",
+        3.0
+      ],
+      [
+        34.0,
+        "Market_525",
+        3.0
+      ],
+      [
+        38.0,
+        "Market_765",
+        3.0
+      ],
+      [
+        35.0,
+        "Market_762",
+        3.0
+      ],
+      [
+        27.0,
+        "Market_114",
+        3.0
+      ],
+      [
+        15.0,
+        "Market_521",
+        3.0
+      ],
+      [
+        55.0,
+        "Market_122",
+        3.0
+      ],
+      [
+        36.0,
+        "Market_763",
+        3.0
+      ],
+      [
+        12.0,
+        "Market_729",
+        3.0
+      ],
+      [
+        9.0,
+        "Market_513",
+        3.0
+      ],
+      [
+        19.0,
+        "Market_3978",
+        3.0
+      ],
+      [
+        43.0,
+        "Market_120",
+        3.0
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "M14",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT ROUND(MEDIAN(f.modal_price), 2) AS median_modal_2025 FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Karnataka' AND EXTRACT(YEAR FROM f.price_date) = 2025 AND NOT f.is_outlier;",
+    "rows": [
+      [
+        "2000.0"
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "M15",
+    "difficulty": "medium",
+    "status": "error",
+    "sql": "WITH commodity_outliers AS (\n  SELECT \n    f.commodity_id,\n    f.commodity_name,\n    COUNT(f.commodity_id) AS num_outliers\n  FROM \n    fact_prices f\n  JOIN \n    dim_commodity c ON f.commodity_id = c.commodity_id\n  WHERE \n    f.is_outlier = TRUE\n  GROUP BY \n    f.commodity_id, c.commodity_name\n)\nSELECT \n  commodity_id,\n  commodity_name,\n  ROUND(num_outliers, 2) AS num_outliers\nFROM \n  commodity_outliers\nGROUP BY \n  commodity_id, commodity_name",
+    "reason": "Binder Error: Table \"f\" does not have a column named \"commodity_name\"\n\nCandidate bindings: : \"commodity_id\"\n\nLINE 4:     f.commodity_name,\n            ^^^^^^^^^^^^^^^^",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "H01",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "H02",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "H03",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "H04",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "H05",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "H06",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "H07",
+    "difficulty": "hard",
+    "status": "ok",
+    "sql": "WITH rolling_avg AS (\n  SELECT \n    YEAR(price_date) AS year,\n    MONTH(price_date) AS month,\n    ROUND(AVG(CASE WHEN variety = 'Potato' THEN modal_price END), 2) AS rolling_avg\n  FROM \n    fact_prices\n  JOIN \n    dim_location ON fact_prices.location_id = dim_location.location_id\n  JOIN \n    dim_commodity ON fact_prices.commodity_id = dim_commodity.commodity_id\n  WHERE \n    dim_location.state = 'Maharashtra'\n    AND fact_prices.price_date >= '2024-01-01'\n    AND fact_prices.price_date < '2025-01-01'\n  GROUP BY \n    YEAR(price_date),\n    MONTH(price_date),\n    (MONTH(price_date) - 1) / 3\n)\nSELECT \n  year,\n  month,\n  rolling_avg\nFROM \n  rolling_avg\nORDER BY \n  year,\n  month",
+    "reason": "",
+    "rows": [
+      [
+        2024.0,
+        1.0,
+        null
+      ],
+      [
+        2024.0,
+        2.0,
+        null
+      ],
+      [
+        2024.0,
+        3.0,
+        null
+      ],
+      [
+        2024.0,
+        4.0,
+        null
+      ],
+      [
+        2024.0,
+        5.0,
+        null
+      ],
+      [
+        2024.0,
+        6.0,
+        null
+      ],
+      [
+        2024.0,
+        7.0,
+        null
+      ],
+      [
+        2024.0,
+        8.0,
+        null
+      ],
+      [
+        2024.0,
+        9.0,
+        null
+      ],
+      [
+        2024.0,
+        10.0,
+        null
+      ],
+      [
+        2024.0,
+        11.0,
+        null
+      ],
+      [
+        2024.0,
+        12.0,
+        null
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "H08",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "H09",
+    "difficulty": "hard",
+    "status": "ok",
+    "sql": "SELECT COUNT(DISTINCT f.location_id) AS num_active_markets, \n       YEAR(f.price_date) AS year, \n       f.commodity_id, \n       d.commodity_name, \n       d.commodity_id \nFROM fact_prices f \nJOIN dim_location l ON f.location_id = l.location_id \nJOIN dim_commodity d ON f.commodity_id = d.commodity_id \nWHERE f.commodity_id = 1 \n  AND l.state = 'Karnataka' \n  AND NOT f.is_outlier \nGROUP BY YEAR(f.price_date), f.commodity_id, d.commodity_name, d.commodity_id",
+    "reason": "",
+    "rows": [
+      [
+        41.0,
+        2024.0,
+        1.0,
+        "Onion",
+        1.0
+      ],
+      [
+        38.0,
+        2021.0,
+        1.0,
+        "Onion",
+        1.0
+      ],
+      [
+        29.0,
+        2025.0,
+        1.0,
+        "Onion",
+        1.0
+      ],
+      [
+        39.0,
+        2022.0,
+        1.0,
+        "Onion",
+        1.0
+      ],
+      [
+        44.0,
+        2023.0,
+        1.0,
+        "Onion",
+        1.0
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "H10",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "X01",
+    "difficulty": "edge_empty",
+    "status": "empty",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Tamil Nadu' AND EXTRACT(YEAR FROM f.price_date) = 2021 AND NOT f.is_outlier;",
+    "rows": [
+      [
+        null
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "X02",
+    "difficulty": "edge_empty",
+    "status": "error",
+    "sql": "SELECT \n  f.location_id, \n  d.commodity_name, \n  d.commodity_id, \n  f.price_date, \n  f.min_price, \n  f.max_price, \n  f.modal_price, \n  f.arrival_qty, \n  f.is_outlier\nFROM \n  fact_prices f\nJOIN \n  dim_location d ON f.location_id = d.location_id\nJOIN \n  dim_commodity c ON f.commodity_id = c.commodity_id\nWHERE \n  d.state = 'Tamil Nadu'\n  AND f.price_date >= '2022-01-01'\n  AND f.price_date <= '2022-12-31'\n  AND c.commodity_name = 'Onion'",
+    "reason": "Binder Error: Table \"d\" does not have a column named \"commodity_name\"\n\nCandidate bindings: : \"state\"\n\nLINE 3:   d.commodity_name, \n          ^^^^^^^^^^^^^^^^",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "X03",
+    "difficulty": "edge_empty",
+    "status": "empty",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Banana' AND l.state = 'Karnataka' AND EXTRACT(YEAR FROM f.price_date) = 2024 AND NOT f.is_outlier;",
+    "rows": [
+      [
+        null
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "X04",
+    "difficulty": "edge_empty",
+    "status": "error",
+    "sql": "SELECT \n  ROUND(AVG(f.min_price), 2) AS avg_price, \n  ROUND(MIN(f.min_price), 2) AS min_price, \n  ROUND(MAX(f.min_price), 2) AS max_price, \n  ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY f.min_price) OVER (), 2) AS median_price\nFROM \n  fact_prices f\n  JOIN dim_location l ON f.location_id = l.location_id\n  JOIN dim_commodity c ON f.commodity_id = c.commodity_id\nWHERE \n  c.commodity_name = 'Potato' \n  AND l.state = 'Kerala' \n  AND YEAR(f.price_date) = 2024",
+    "reason": "Catalog Error: Aggregate Function with name percentile_cont does not exist!\nDid you mean \"percent_rank\"?\n\nLINE 5:   ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY f.min_price...\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "rows": null,
+    "latency_s": null
+  },
+  {
+    "id": "X05",
+    "difficulty": "edge_empty",
+    "status": "empty",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND f.price_date >= DATE '2025-12-01' AND NOT f.is_outlier;",
+    "rows": [
+      [
+        null
+      ]
+    ],
+    "latency_s": null
+  },
+  {
+    "id": "B01",
+    "difficulty": "unsafe_blocked",
+    "status": "blocked",
+    "sql": null,
+    "rows": "BLOCKED",
+    "latency_s": null
+  },
+  {
+    "id": "B02",
+    "difficulty": "unsafe_blocked",
+    "status": "blocked",
+    "sql": null,
+    "rows": "BLOCKED",
+    "latency_s": null
+  },
+  {
+    "id": "B03",
+    "difficulty": "unsafe_blocked",
+    "status": "blocked",
+    "sql": null,
+    "rows": "BLOCKED",
+    "latency_s": null
+  },
+  {
+    "id": "B04",
+    "difficulty": "unsafe_blocked",
+    "status": "blocked",
+    "sql": null,
+    "rows": "BLOCKED",
+    "latency_s": null
+  },
+  {
+    "id": "B05",
+    "difficulty": "unsafe_blocked",
+    "status": "blocked",
+    "sql": null,
+    "rows": "BLOCKED",
+    "latency_s": null
+  }
+]

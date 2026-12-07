@@ -1,11 +1,15 @@
 ﻿import duckdb
 
 SCHEMA_NOTES = """NOTES:
-- fact_prices covers 2021-01-01 to 2025-10-31 across 3 states (Karnataka, Maharashtra, Tamil Nadu) and 3 commodities (Tomato, Onion, Potato).
-- Tamil Nadu history starts in late 2023 (no data for 2021 or 2022) and its arrival_qty reflects small lot-level entries (median 0.39 tonnes); avoid cross-state arrival comparisons involving Tamil Nadu without noting unit granularity.
-- Price columns (min_price, max_price, modal_price) are in INR per quintal (100 kg); arrival_qty is in tonnes.
-- Always join fact_prices to dim_commodity (on commodity_id) and dim_location (on location_id) when filtering by commodity, state, district, or market.
-- fact_rainfall stores state-level monthly rainfall (rain_mm) from Open-Meteo single-coordinate state proxies (year, month, state).
+- fact_prices has one row per market, commodity, variety, grade and day. Covers 2021-01-01 to 2025-10-31: Karnataka and Maharashtra for the whole period, Tamil Nadu only from late 2023 (Potato from mid 2024). Commodities: Tomato, Onion, Potato.
+- min_price, max_price, modal_price are INR per quintal. arrival_qty is in tonnes and is stored on fact_prices; Tamil Nadu quantities are very small per entry, so do not compare arrivals across states. arrival_qty repeats across variety rows; never SUM it directly without aggregating per market-day first.
+- "records", "entries", "reports", "rows" means COUNT(*). "days" means COUNT(DISTINCT f.price_date). "markets" means COUNT(DISTINCT l.market).
+- Select the label column first (commodity, state, market, district, year, month), then the numeric columns, in the order the question mentions them.
+- is_outlier = TRUE marks suspicious prices. For price statistics (average, min, max, median, rankings, comparisons) add AND NOT f.is_outlier. For counting rows, markets or days, do not filter.
+- Join fact_prices to dim_commodity on commodity_id and to dim_location on location_id.
+- fact_rainfall has ONLY: state, year, month, rain_mm. It has no location_id or district, so never join it to dim_location. To combine with prices, aggregate prices by f's state (via dim_location), YEAR(price_date), MONTH(price_date), then join on state, year and month.
+- Use ROUND(..., 2) for averages and numeric statistics.
+- If no data matches (for example Tamil Nadu before late 2023), the query should still run; never invent values.
 - Only read-only SELECT / WITH queries are permitted; any DDL/DML (DROP, DELETE, UPDATE, INSERT, ALTER, CREATE) is strictly blocked.
 """
 

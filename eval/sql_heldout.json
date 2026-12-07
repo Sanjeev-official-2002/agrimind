@@ -1,0 +1,467 @@
+[
+  {
+    "id": "HO01",
+    "difficulty": "medium",
+    "question": "Show the average modal_price of Potato in Karnataka by year from 2021 to 2025.",
+    "gold_sql": "SELECT YEAR(f.price_date)::INT AS yr, ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Karnataka' AND NOT f.is_outlier GROUP BY yr ORDER BY yr;",
+    "gold_result": [
+      [
+        "2021",
+        "1698.58"
+      ],
+      [
+        "2022",
+        "2003.68"
+      ],
+      [
+        "2023",
+        "1772.82"
+      ],
+      [
+        "2024",
+        "2398.05"
+      ],
+      [
+        "2025",
+        "2031.82"
+      ]
+    ]
+  },
+  {
+    "id": "HO02",
+    "difficulty": "medium",
+    "question": "Which 5 markets in Karnataka had the highest average Onion modal_price in 2023?",
+    "gold_sql": "SELECT l.market, ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Karnataka' AND YEAR(f.price_date) = 2023 AND NOT f.is_outlier GROUP BY l.market ORDER BY avg_modal DESC LIMIT 5;",
+    "gold_result": [
+      [
+        "Market_773",
+        "4620.0"
+      ],
+      [
+        "Market_521",
+        "4266.06"
+      ],
+      [
+        "Market_522",
+        "3300.0"
+      ],
+      [
+        "Market_122",
+        "2793.4"
+      ],
+      [
+        "Market_753",
+        "2785.0"
+      ]
+    ]
+  },
+  {
+    "id": "HO03",
+    "difficulty": "medium",
+    "question": "What was the monthly average modal_price of Potato in Maharashtra during 2023?",
+    "gold_sql": "SELECT MONTH(f.price_date)::INT AS mth, ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2023 AND NOT f.is_outlier GROUP BY mth ORDER BY mth;",
+    "gold_result": [
+      [
+        "1",
+        "1590.76"
+      ],
+      [
+        "2",
+        "1238.68"
+      ],
+      [
+        "3",
+        "1060.47"
+      ],
+      [
+        "4",
+        "1184.78"
+      ],
+      [
+        "5",
+        "1345.06"
+      ],
+      [
+        "6",
+        "1373.07"
+      ],
+      [
+        "7",
+        "1423.4"
+      ],
+      [
+        "8",
+        "1492.05"
+      ],
+      [
+        "9",
+        "1441.0"
+      ],
+      [
+        "10",
+        "1408.55"
+      ],
+      [
+        "11",
+        "1371.03"
+      ],
+      [
+        "12",
+        "1367.1"
+      ]
+    ]
+  },
+  {
+    "id": "HO04",
+    "difficulty": "medium",
+    "question": "Compare the 2023 average modal_price of Tomato between Karnataka and Maharashtra.",
+    "gold_sql": "SELECT l.state, ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state IN ('Karnataka', 'Maharashtra') AND YEAR(f.price_date) = 2023 AND NOT f.is_outlier GROUP BY l.state ORDER BY avg_modal DESC;",
+    "gold_result": [
+      [
+        "Karnataka",
+        "1824.93"
+      ],
+      [
+        "Maharashtra",
+        "1710.18"
+      ]
+    ]
+  },
+  {
+    "id": "HO05",
+    "difficulty": "medium",
+    "question": "How many distinct reporting days did Onion have in Maharashtra in 2022?",
+    "gold_sql": "SELECT COUNT(DISTINCT f.price_date) AS reporting_days FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2022;",
+    "gold_result": [
+      [
+        "365"
+      ]
+    ]
+  },
+  {
+    "id": "HO06",
+    "difficulty": "medium",
+    "question": "Which 5 districts in Maharashtra had the lowest average Potato modal_price in 2024?",
+    "gold_sql": "SELECT l.district, ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier GROUP BY l.district ORDER BY avg_modal ASC LIMIT 5;",
+    "gold_result": [
+      [
+        "Jalna",
+        "1150.0"
+      ],
+      [
+        "Osmanabad",
+        "1575.89"
+      ],
+      [
+        "Amravati",
+        "1782.58"
+      ],
+      [
+        "Aurangabad",
+        "1947.62"
+      ],
+      [
+        "Pune",
+        "2020.03"
+      ]
+    ]
+  },
+  {
+    "id": "HO07",
+    "difficulty": "medium",
+    "question": "What was the total rainfall in mm in Tamil Nadu during 2023?",
+    "gold_sql": "SELECT ROUND(SUM(rain_mm), 2) AS total_rain FROM fact_rainfall WHERE state = 'Tamil Nadu' AND year = 2023;",
+    "gold_result": [
+      [
+        "1122.0"
+      ]
+    ]
+  },
+  {
+    "id": "HO08",
+    "difficulty": "medium",
+    "question": "Show the median modal_price of Tomato in Maharashtra in 2024.",
+    "gold_sql": "SELECT ROUND(MEDIAN(f.modal_price), 2) AS median_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "1750.0"
+      ]
+    ]
+  },
+  {
+    "id": "HO09",
+    "difficulty": "medium",
+    "question": "How many market reports were recorded for Potato in Tamil Nadu in 2024?",
+    "gold_sql": "SELECT COUNT(*) AS report_count FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Tamil Nadu' AND YEAR(f.price_date) = 2024;",
+    "gold_result": [
+      [
+        "24316"
+      ]
+    ]
+  },
+  {
+    "id": "HO10",
+    "difficulty": "medium",
+    "question": "Show the top 3 grades of Tomato by report count in Karnataka.",
+    "gold_sql": "SELECT f.grade, COUNT(*) AS cnt FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Karnataka' GROUP BY f.grade ORDER BY cnt DESC LIMIT 3;",
+    "gold_result": [
+      [
+        "FAQ",
+        "29575"
+      ]
+    ]
+  },
+  {
+    "id": "HO11",
+    "difficulty": "hard",
+    "question": "Join monthly average Tomato modal_price in Maharashtra with monthly rainfall in 2023.",
+    "gold_sql": "WITH mp AS (SELECT YEAR(f.price_date)::INT AS yr, MONTH(f.price_date)::INT AS mth, ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2023 AND NOT f.is_outlier GROUP BY yr, mth) SELECT mp.mth, mp.avg_modal, ROUND(r.rain_mm, 2) AS rain_mm FROM mp JOIN fact_rainfall r ON r.state = 'Maharashtra' AND r.year = mp.yr AND r.month = mp.mth ORDER BY mp.mth;",
+    "gold_result": [
+      [
+        "1",
+        "824.93",
+        "10.2"
+      ],
+      [
+        "2",
+        "947.47",
+        "0.1"
+      ],
+      [
+        "3",
+        "1134.92",
+        "8.3"
+      ],
+      [
+        "4",
+        "939.48",
+        "20.0"
+      ],
+      [
+        "5",
+        "801.96",
+        "1.9"
+      ],
+      [
+        "6",
+        "2304.03",
+        "77.2"
+      ],
+      [
+        "7",
+        "5478.09",
+        "287.3"
+      ],
+      [
+        "8",
+        "3645.42",
+        "73.7"
+      ],
+      [
+        "9",
+        "986.54",
+        "301.9"
+      ],
+      [
+        "10",
+        "852.51",
+        "0.4"
+      ],
+      [
+        "11",
+        "1820.75",
+        "49.0"
+      ],
+      [
+        "12",
+        "1638.62",
+        "15.2"
+      ]
+    ]
+  },
+  {
+    "id": "HO12",
+    "difficulty": "hard",
+    "question": "Compute the month-over-month percentage change in average Onion modal_price in Karnataka during 2023.",
+    "gold_sql": "WITH m AS (SELECT DATE_TRUNC('month', f.price_date)::DATE AS month, AVG(f.modal_price) AS avg_p FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Karnataka' AND YEAR(f.price_date) = 2023 AND NOT f.is_outlier GROUP BY month) SELECT month, ROUND(avg_p, 2) AS avg_modal, ROUND((avg_p - LAG(avg_p) OVER (ORDER BY month)) / LAG(avg_p) OVER (ORDER BY month) * 100, 2) AS mom_pct FROM m ORDER BY month;",
+    "gold_result": [
+      [
+        "2023-01-01",
+        "1712.78",
+        null
+      ],
+      [
+        "2023-02-01",
+        "1472.49",
+        "-14.03"
+      ],
+      [
+        "2023-03-01",
+        "1319.98",
+        "-10.36"
+      ],
+      [
+        "2023-04-01",
+        "1222.76",
+        "-7.37"
+      ],
+      [
+        "2023-05-01",
+        "1166.64",
+        "-4.59"
+      ],
+      [
+        "2023-06-01",
+        "1290.78",
+        "10.64"
+      ],
+      [
+        "2023-07-01",
+        "1556.53",
+        "20.59"
+      ],
+      [
+        "2023-08-01",
+        "1868.82",
+        "20.06"
+      ],
+      [
+        "2023-09-01",
+        "2163.08",
+        "15.75"
+      ],
+      [
+        "2023-10-01",
+        "2745.46",
+        "26.92"
+      ],
+      [
+        "2023-11-01",
+        "3806.93",
+        "38.66"
+      ]
+    ]
+  },
+  {
+    "id": "HO13",
+    "difficulty": "hard",
+    "question": "For each commodity in Maharashtra, find the year with the highest average modal_price.",
+    "gold_sql": "WITH yp AS (SELECT c.commodity_name, YEAR(f.price_date)::INT AS yr, ROUND(AVG(f.modal_price), 2) AS avg_modal, ROW_NUMBER() OVER (PARTITION BY c.commodity_name ORDER BY AVG(f.modal_price) DESC) AS rn FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE l.state = 'Maharashtra' AND NOT f.is_outlier GROUP BY c.commodity_name, yr) SELECT commodity_name, yr, avg_modal FROM yp WHERE rn = 1 ORDER BY commodity_name;",
+    "gold_result": [
+      [
+        "Onion",
+        "2024",
+        "2441.31"
+      ],
+      [
+        "Potato",
+        "2024",
+        "2159.35"
+      ],
+      [
+        "Tomato",
+        "2024",
+        "2093.56"
+      ]
+    ]
+  },
+  {
+    "id": "HO14",
+    "difficulty": "hard",
+    "question": "Find months in 2023 where Maharashtra rainfall exceeded 200 mm along with the average Onion modal_price in Maharashtra.",
+    "gold_sql": "WITH op AS (SELECT MONTH(f.price_date)::INT AS mth, ROUND(AVG(f.modal_price), 2) AS avg_onion FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2023 AND NOT f.is_outlier GROUP BY mth) SELECT r.month, ROUND(r.rain_mm, 2) AS rain_mm, op.avg_onion FROM fact_rainfall r JOIN op ON r.month = op.mth WHERE r.state = 'Maharashtra' AND r.year = 2023 AND r.rain_mm > 200 ORDER BY r.month;",
+    "gold_result": [
+      [
+        "7",
+        "287.3",
+        "1198.94"
+      ],
+      [
+        "9",
+        "301.9",
+        "1848.87"
+      ]
+    ]
+  },
+  {
+    "id": "HO15",
+    "difficulty": "hard",
+    "question": "Compare 2022 vs 2023 average modal_price and percentage change for each commodity in Karnataka.",
+    "gold_sql": "SELECT c.commodity_name, ROUND(AVG(CASE WHEN YEAR(f.price_date)=2022 THEN f.modal_price END), 2) AS avg_2022, ROUND(AVG(CASE WHEN YEAR(f.price_date)=2023 THEN f.modal_price END), 2) AS avg_2023, ROUND((AVG(CASE WHEN YEAR(f.price_date)=2023 THEN f.modal_price END) - AVG(CASE WHEN YEAR(f.price_date)=2022 THEN f.modal_price END)) / AVG(CASE WHEN YEAR(f.price_date)=2022 THEN f.modal_price END) * 100, 2) AS pct_change FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE l.state = 'Karnataka' AND YEAR(f.price_date) IN (2022, 2023) AND NOT f.is_outlier GROUP BY c.commodity_name ORDER BY c.commodity_name;",
+    "gold_result": [
+      [
+        "Onion",
+        "1722.28",
+        "1825.93",
+        "6.02"
+      ],
+      [
+        "Potato",
+        "2003.68",
+        "1772.82",
+        "-11.52"
+      ],
+      [
+        "Tomato",
+        "1733.68",
+        "1824.93",
+        "5.26"
+      ]
+    ]
+  },
+  {
+    "id": "HO16",
+    "difficulty": "grounding",
+    "question": "What was the average Tomato modal_price in Bengaluru district in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.district = 'Bangalore' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "2535.2"
+      ]
+    ]
+  },
+  {
+    "id": "HO17",
+    "difficulty": "grounding",
+    "question": "What was the average Onion modal_price in Pune district in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.district = 'Pune' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "2375.82"
+      ]
+    ]
+  },
+  {
+    "id": "HO18",
+    "difficulty": "grounding",
+    "question": "What was the average Potato modal_price in Mysuru district in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.district = 'Mysore' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "2269.48"
+      ]
+    ]
+  },
+  {
+    "id": "HO19",
+    "difficulty": "grounding",
+    "question": "What was the average Onion modal_price in Nashik district in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.district = 'Nashik' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "2734.75"
+      ]
+    ]
+  },
+  {
+    "id": "HO20",
+    "difficulty": "grounding",
+    "question": "What was the average Tomato modal_price in Coimbatore district in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.district = 'Coimbatore' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "3064.66"
+      ]
+    ]
+  }
+]
