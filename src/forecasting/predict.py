@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import pandas as pd
 from prepare import get_series
-from evaluate import rolling_eval, naive
+from evaluate import rolling_eval
 from models import arima_fn
 
 _BT = pd.read_csv("reports/forecast_final_test.csv").set_index(["commodity", "state"])
@@ -19,7 +19,7 @@ def _evidence(c: str, s: str) -> dict:
     }
 
 def forecast_price(commodity: str, state: str, horizon: int = 1) -> dict:
-    """Return 1-month ahead price forecast with 80% empirical prediction interval and 2025 backtest evidence."""
+    """Return 1-month ahead price forecast with empirical 80% intervals and 2025 backtest evidence."""
     commodity = commodity.strip().title()
     state = state.strip().title()
     y = get_series(commodity, state)
@@ -44,11 +44,12 @@ def forecast_price(commodity: str, state: str, horizon: int = 1) -> dict:
             "predicted_modal_price": round(last_price, 2),
             "pi_80_low": round(max(0.0, lo), 2),
             "pi_80_high": round(hi, 2),
+            "interval_note": "backtest coverage 59-77% vs 80% nominal (empirical quantiles)",
             "confidence_note": "low confidence: under 2 years of history",
             "beats_naive": False,
         }
 
-    # Supported states (Karnataka, Maharashtra): fit ARIMA & compute 80% interval from rolling residuals
+    # Supported states (Karnataka, Maharashtra): fit ARIMA & compute 80% empirical residual quantiles
     pred = arima_fn(y, horizon)
     hist_eval = rolling_eval(y, arima_fn, test_start="2024-01-01", h=horizon)
     residuals = (hist_eval["actual"] - hist_eval["pred"]).values
@@ -70,11 +71,10 @@ def forecast_price(commodity: str, state: str, horizon: int = 1) -> dict:
         "predicted_modal_price": round(pred, 2),
         "pi_80_low": round(max(0.0, lo), 2),
         "pi_80_high": round(hi, 2),
+        "interval_note": "backtest coverage 59-77% vs 80% nominal (empirical quantiles)",
         "confidence_note": note,
         **ev,
     }
 
 if __name__ == "__main__":
-    print("\n=== SAMPLE forecast_price() OUTPUTS ===")
-    for com, st in [("Potato", "Maharashtra"), ("Onion", "Karnataka"), ("Tomato", "Tamil Nadu")]:
-        print(forecast_price(com, st, horizon=1))
+    print(forecast_price("Potato", "Maharashtra", horizon=1))
