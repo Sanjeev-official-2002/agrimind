@@ -1,0 +1,7 @@
+commodity,state,naive_22m,arima_22m,posthoc_blend_22m,pi80_coverage_%
+Tomato,Karnataka,34.5,32.2,31.5,63.6
+Tomato,Maharashtra,31.5,36.6,32.9,59.1
+Onion,Karnataka,14.5,13.7,13.9,68.2
+Onion,Maharashtra,18.9,17.8,18.1,59.1
+Potato,Karnataka,5.9,5.5,5.7,72.7
+Potato,Maharashtra,7.2,5.2,6.1,77.3

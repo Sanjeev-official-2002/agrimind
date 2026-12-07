@@ -1,0 +1,7 @@
+commodity,state,naive_mape,arima_mape,beats_naive
+Tomato,Karnataka,32.4,35.8,False
+Tomato,Maharashtra,27.9,37.3,False
+Onion,Karnataka,14.6,15.6,False
+Onion,Maharashtra,17.1,17.0,True
+Potato,Karnataka,6.7,6.4,True
+Potato,Maharashtra,7.8,4.6,True

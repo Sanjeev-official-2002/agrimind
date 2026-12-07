@@ -1,19 +1,19 @@
-filename,scheme_title,source_url,status,size_kb
-pm_kisan_operational_guidelines.pdf,PM-KISAN Operational Guidelines,https://pmkisan.gov.in/Documents/OPERATIONAL%20GUIDELINES.pdf,downloaded,460.9
-pmfby_operational_guidelines.pdf,PMFBY Operational Guidelines,https://pmfby.gov.in/pdf/Oprational_Guidelines.pdf,already_exists,1897.9
-pmfby_revised_guidelines.pdf,PMFBY Revised Operational Guidelines,https://pmfby.gov.in/pdf/Revised_Operational_Guidelines.pdf,already_exists,1204.5
-smam_guidelines.pdf,Sub-Mission on Agricultural Mechanization (SMAM),https://agrimachinery.nic.in/Files/Guidelines/SMAM.pdf,already_exists,23722.3
-pmkisansamannidhi_pdf.pdf,PM-KISAN Portal - pmkisansamannidhi_pdf,https://pmkisan.gov.in/Documents/PMKisanSamanNidhi.PDF,downloaded,453.0
-revisedfaq.pdf,PM-KISAN Portal - revisedfaq,https://pmkisan.gov.in/Documents/RevisedFAQ.pdf,downloaded,3633.9
-faqpmkisan_pdf.pdf,PM-KISAN Portal - faqpmkisan_pdf,https://pmkisan.gov.in/Documents/FAQPMKISAN.PDF,downloaded,158.6
-additional_faq_in_respective_of_the_pm2.pdf,PM-KISAN Portal - additional_faq_in_respective_of_the_pm2,https://pmkisan.gov.in/Documents/ADDITIONAL-FAQ-IN-RESPECTIVE-OF-THE-PM2.pdf,downloaded,44.9
-revisedpm_kisanoperationalguidelines_english.pdf,PM-KISAN Portal - revisedpm_kisanoperationalguidelines_english,https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf,downloaded,805.3
-operational_guidelines_of_financing_facility_.pdf,PM-KISAN Portal - operational_guidelines_of_financing_facility_under_agriculture_infrastructure_fund,https://pmkisan.gov.in/Documents/Operational Guidelines of Financing Facility under Agriculture Infrastructure Fund.pdf,downloaded,402.5
-transfer_of_benefits_npci_18_feb_1_pdf.pdf,PM-KISAN Portal - transfer_of_benefits_npci_18_feb_1_pdf,https://pmkisan.gov.in/Documents/Transfer of Benefits NPCI 18 feb (1).PDF,downloaded,4644.7
-ftg.pdf,PM-KISAN Portal - ftg,https://pmkisan.gov.in/Documents/FTG.pdf,downloaded,11122.5
-pm_kisan_refund_mechanism.pdf,PM-KISAN Portal - pm_kisan_refund_mechanism,https://pmkisan.gov.in/Documents/PM Kisan Refund Mechanism.pdf,downloaded,415.7
-aadhaar_seeding_of_database_of_beneficiaries.pdf,PM-KISAN Portal - aadhaar_seeding_of_database_of_beneficiaries,https://pmkisan.gov.in/Documents/Aadhaar seeding of database of beneficiaries.pdf,downloaded,696.1
-pmkisan_reimbursementofexpenses.pdf,PM-KISAN Portal - pmkisan_reimbursementofexpenses,https://pmkisan.gov.in/Documents/PMKisan-reimbursementofexpenses.pdf,downloaded,231.4
-settingupofgrievancemechanismbystates.pdf,PM-KISAN Portal - settingupofgrievancemechanismbystates,https://pmkisan.gov.in/Documents/SettingupofGrievanceMechanismbyStates.pdf,downloaded,419.4
-operational_guidelines.pdf,PM-KISAN Portal - operational_guidelines,https://pmkisan.gov.in/Documents/OPERATIONAL GUIDELINES.pdf,downloaded,460.9
-amendment_to_og_converted.pdf,PM-KISAN Portal - amendment_to_og_converted,https://pmkisan.gov.in/Documents/Amendment to OG-converted.pdf,downloaded,356.0
+filename,scheme_title,source_url,status,size_kb,ocr_needed
+pm_kisan_operational_guidelines.pdf,PM-KISAN Operational Guidelines,https://pmkisan.gov.in/Documents/OPERATIONAL%20GUIDELINES.pdf,downloaded,460.9,False
+pmfby_operational_guidelines.pdf,PMFBY Operational Guidelines,https://pmfby.gov.in/pdf/Oprational_Guidelines.pdf,already_exists,1897.9,False
+pmfby_revised_guidelines.pdf,PMFBY Revised Operational Guidelines,https://pmfby.gov.in/pdf/Revised_Operational_Guidelines.pdf,already_exists,1204.5,False
+smam_guidelines.pdf,Sub-Mission on Agricultural Mechanization (SMAM),https://agrimachinery.nic.in/Files/Guidelines/SMAM.pdf,already_exists,23722.3,True
+pmkisansamannidhi_pdf.pdf,PM-KISAN Portal - pmkisansamannidhi_pdf,https://pmkisan.gov.in/Documents/PMKisanSamanNidhi.PDF,downloaded,453.0,False
+revisedfaq.pdf,PM-KISAN Portal - revisedfaq,https://pmkisan.gov.in/Documents/RevisedFAQ.pdf,downloaded,3633.9,False
+faqpmkisan_pdf.pdf,PM-KISAN Portal - faqpmkisan_pdf,https://pmkisan.gov.in/Documents/FAQPMKISAN.PDF,downloaded,158.6,False
+additional_faq_in_respective_of_the_pm2.pdf,PM-KISAN Portal - additional_faq_in_respective_of_the_pm2,https://pmkisan.gov.in/Documents/ADDITIONAL-FAQ-IN-RESPECTIVE-OF-THE-PM2.pdf,downloaded,44.9,False
+revisedpm_kisanoperationalguidelines_english.pdf,PM-KISAN Portal - revisedpm_kisanoperationalguidelines_english,https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf,downloaded,805.3,False
+operational_guidelines_of_financing_facility_.pdf,PM-KISAN Portal - operational_guidelines_of_financing_facility_under_agriculture_infrastructure_fund,https://pmkisan.gov.in/Documents/Operational Guidelines of Financing Facility under Agriculture Infrastructure Fund.pdf,downloaded,402.5,False
+transfer_of_benefits_npci_18_feb_1_pdf.pdf,PM-KISAN Portal - transfer_of_benefits_npci_18_feb_1_pdf,https://pmkisan.gov.in/Documents/Transfer of Benefits NPCI 18 feb (1).PDF,downloaded,4644.7,True
+ftg.pdf,PM-KISAN Portal - ftg,https://pmkisan.gov.in/Documents/FTG.pdf,downloaded,11122.5,True
+pm_kisan_refund_mechanism.pdf,PM-KISAN Portal - pm_kisan_refund_mechanism,https://pmkisan.gov.in/Documents/PM Kisan Refund Mechanism.pdf,downloaded,415.7,True
+aadhaar_seeding_of_database_of_beneficiaries.pdf,PM-KISAN Portal - aadhaar_seeding_of_database_of_beneficiaries,https://pmkisan.gov.in/Documents/Aadhaar seeding of database of beneficiaries.pdf,downloaded,696.1,True
+pmkisan_reimbursementofexpenses.pdf,PM-KISAN Portal - pmkisan_reimbursementofexpenses,https://pmkisan.gov.in/Documents/PMKisan-reimbursementofexpenses.pdf,downloaded,231.4,True
+settingupofgrievancemechanismbystates.pdf,PM-KISAN Portal - settingupofgrievancemechanismbystates,https://pmkisan.gov.in/Documents/SettingupofGrievanceMechanismbyStates.pdf,downloaded,419.4,True
+operational_guidelines.pdf,PM-KISAN Portal - operational_guidelines,https://pmkisan.gov.in/Documents/OPERATIONAL GUIDELINES.pdf,downloaded,460.9,False
+amendment_to_og_converted.pdf,PM-KISAN Portal - amendment_to_og_converted,https://pmkisan.gov.in/Documents/Amendment to OG-converted.pdf,downloaded,356.0,False
