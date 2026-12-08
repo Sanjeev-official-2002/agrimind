@@ -1,0 +1,134 @@
+[
+  {
+    "id": "R002",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 1.297370433807373,
+    "latency": 312.406685590744,
+    "answer": "According to [additional_faq_in_respective_of_the_pm2, p.1], there is no distinction between urban and rural cultivable land under the scheme, provided that land situated in urban areas is under actual cultivation. Therefore, cultivated agricultural plots located inside city or municipal boundaries are eligible for PM-KISAN benefits, as long as they are under actual cultivation. [additional_faq_in_respective_of_the_pm2, p.1]",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R005",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 5.669278144836426,
+    "latency": 308.6607494354248,
+    "answer": "A landholder farmer's family is defined as \"a family comprising of husband, wife and minor children who owns cultivable land as per land records of the concerned State/UT\" [revisedpm_kisanoperationalguidelines_english, p.2][revisedpm_kisanoperationalguidelines_english, p.4]",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R014",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.414926052093506,
+    "latency": 169.65259194374084,
+    "answer": "According to [pmfby_revised_guidelines, p.47], the threshold percentage of prevented sowing area that triggers prevented sowing claims under the revised PMFBY guidelines is more than 75% of the crop-wise normal sown area for the notified crop in the Insurance Unit (IU).",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R023",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 0.9809847474098206,
+    "latency": 188.44153261184692,
+    "answer": "According to [operational_guidelines_of_financing_facility_, p.7], the eligible beneficiaries for the Agriculture Infrastructure Fund are:\n\n* Primary Agricultural Credit Societies (PACS)\n* Marketing Cooperative Societies\n* Farmer Producers Organizations (FPOs)\n* Self Help Group (SHG)\n* Farmers\n* Joint Liability Groups (JLG)\n* Multipurpose Cooperative Societies\n* Agri-entrepreneurs\n* Startups\n* Central/State agency or Local Body sponsored Public Private Partnership Projects\n\nNote that PACS who have adopted digitization for handling its operations will be given preference under this scheme.",
+    "facts_ok": true,
+    "cited_gold": false
+  },
+  {
+    "id": "R025",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 6.707242965698242,
+    "latency": 151.2462100982666,
+    "answer": "According to [rbi_kcc_master_directions_2026, p.6], commercial banks may waive collateral security for KCC loans against crop hypothecation up to a limit of \u20b93 lakh.",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R026",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 6.263029098510742,
+    "latency": 134.8633427619934,
+    "answer": "10 per cent [rbi_kcc_master_directions_2026, p.4]",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R028",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 2.666281223297119,
+    "latency": 171.82616591453552,
+    "answer": "According to the RBI 2026 Master Directions [rbi_kcc_master_directions_2026, p.1], the Kisan Credit Card (KCC) Scheme is designed to provide credit support to borrowers engaged in agriculture and allied activities, through a composite facility, requiring simple and standard procedure. This implies that the KCC facility covers working capital and investment credit needs of farmers.\n\nHowever, the specific types of farmer activities and expenses covered by the KCC facility are not explicitly mentioned in the RBI 2026 Master Directions [rbi_kcc_master_directions_2026, p.1].",
+    "facts_ok": false,
+    "cited_gold": false
+  },
+  {
+    "id": "R031",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.2747802734375,
+    "latency": 160.13843607902527,
+    "answer": "According to [shc_pib_2025, p.1], the Soil Health Card scheme was officially launched by Prime Minister Shri Narendra Modi in Suratgarh, Rajasthan.",
+    "facts_ok": true,
+    "cited_gold": false
+  },
+  {
+    "id": "R037",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 7.778231143951416,
+    "latency": 193.38515090942383,
+    "answer": "According to [msp_kharif_2026_27, p.6], the estimated margin to farmers over their cost of production is highest in case of Moong (61%) followed by Bajra (56%), Maize (56%) and Tur/Arhar (54%).",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R039",
+    "answerable": true,
+    "status": "abstained",
+    "top_score": 6.568292140960693,
+    "latency": 118.43114304542542,
+    "answer": "I don't know based on the available documents.",
+    "facts_ok": false,
+    "cited_gold": false
+  },
+  {
+    "id": "R042",
+    "answerable": false,
+    "status": "abstained",
+    "top_score": -1.2998460531234741,
+    "latency": 4.418368339538574,
+    "answer": "I don't know based on the available documents."
+  },
+  {
+    "id": "R044",
+    "answerable": false,
+    "status": "abstained",
+    "top_score": -6.458449363708496,
+    "latency": 3.7207579612731934,
+    "answer": "I don't know based on the available documents."
+  },
+  {
+    "id": "R048",
+    "answerable": false,
+    "status": "abstained",
+    "top_score": -5.7395124435424805,
+    "latency": 3.6685802936553955,
+    "answer": "I don't know based on the available documents."
+  },
+  {
+    "id": "R049",
+    "answerable": false,
+    "status": "abstained",
+    "top_score": -8.023897171020508,
+    "latency": 3.7087607383728027,
+    "answer": "I don't know based on the available documents."
+  }
+]

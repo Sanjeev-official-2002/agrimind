@@ -1,0 +1,350 @@
+[
+  {
+    "id": "R001",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 3.79034686088562,
+    "latency": 27.610191822052002,
+    "answer": "According to [faqpmkisan_pdf, p.1], the eligible farmer families receive a benefit of Rs.6000 per annum per family payable in three equal installments, every four months.",
+    "facts_ok": true,
+    "cited_gold": false
+  },
+  {
+    "id": "R003",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.033273696899414,
+    "latency": 139.0450348854065,
+    "answer": "1.2.2019 [additional_faq_in_respective_of_the_pm2, p.1]",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R004",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 8.00465202331543,
+    "latency": 138.13459134101868,
+    "answer": "According to [amendment_to_og_converted, p.1], Aadhaar number is mandatory for the second installment onwards.",
+    "facts_ok": false,
+    "cited_gold": true
+  },
+  {
+    "id": "R006",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 3.5832273960113525,
+    "latency": 176.03127789497375,
+    "answer": "According to [revisedpm_kisanoperationalguidelines_english, p.2] and [revisedpm_kisanoperationalguidelines_english, p.3], the following categories of beneficiaries of higher economic status are excluded from receiving PM-KISAN income support:\n\n* All Institutional Land holders\n* Former and present holders of constitutional posts\n* Former and present Ministers / State Ministers and former / present Members of Lok Sabha / Rajya Sabha / State Legislative Assemblies / State Legislative Councils, former and present Mayors of Municipal Corporations, former and present Chairpersons of District Panchayats\n* All serving or retired officers and employees of Central / State Government Ministries / Offices / Departments and their field units, Central or State PSEs and Attached offices / Autonomous Institutions under Government as well as regular employees of Local Bodies (Excluding Multi Tasking Staff / Class IV / Group D employees)",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R007",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 3.300654411315918,
+    "latency": 140.73800659179688,
+    "answer": "According to [revisedfaq, p.4], a landholder farmer's family is defined as \"a family comprising of husband, wife and minor children who own cultivable land as per the land records of the concerned State/UT\". \n\nHowever, the document does not explicitly state what happens if cultivable land is owned across multiple villages.",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R008",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.300249099731445,
+    "latency": 138.2999119758606,
+    "answer": "According to [revisedpm_kisanoperationalguidelines_english, p.11], the funds will flow to the accounts of the beneficiaries held in destination banks, through the accredited bank of DAC&FW and sponsoring banks of the States /UTs, using PFMS portal. The destination bank can be a Schedule Bank, Post office, Rural Bank, Cooperative Bank or any other Financial Institution.",
+    "facts_ok": false,
+    "cited_gold": false
+  },
+  {
+    "id": "R009",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 5.7189483642578125,
+    "latency": 123.7371118068695,
+    "answer": "2.0% of SI or Actuarial rate, whichever is less [pmfby_revised_guidelines, p.18]",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R010",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 5.6166253089904785,
+    "latency": 61.13347387313843,
+    "answer": "1.5% of SI or Actuarial rate, whichever is less [pmfby_revised_guidelines, p.18][pmfby_operational_guidelines, p.12]",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R011",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.697808265686035,
+    "latency": 103.64610433578491,
+    "answer": "According to [pmfby_revised_guidelines, p.18], the maximum premium rate payable by the farmer for annual commercial and horticultural crops is 5% of the Sum Insured or Actuarial rate, whichever is less.",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R012",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.1609392166137695,
+    "latency": 87.14001417160034,
+    "answer": "According to [pmfby_operational_guidelines, p.12], the maximum insurance charges payable by farmer for:\n\n* Kharif crops (all foodgrain and Oilseeds crops) was 2.0% of Sum Insured or Actuarial rate, whichever is less.\n* Rabi crops (all foodgrain and Oilseeds crops) was 1.5% of Sum Insured or Actuarial rate, whichever is less.\n* Annual Commercial/Annual Horticultural crops was 5% of Sum Insured or Actuarial rate, whichever is less.\n\nNote: The term \"premium rates\" is not explicitly mentioned in the original 2016 PMFBY operational guidelines, but the term \"insurance charges payable by farmer\" is used instead.",
+    "facts_ok": false,
+    "cited_gold": true
+  },
+  {
+    "id": "R013",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 5.222803115844727,
+    "latency": 118.33573484420776,
+    "answer": "According to [pmfby_revised_guidelines, p.51] and [pmfby_revised_guidelines, p.9], crops are covered against post-harvest losses due to cyclones or unseasonal rains while drying in the field for a maximum period of 14 days from harvesting.",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R015",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.405276298522949,
+    "latency": 195.26765775680542,
+    "answer": "According to [pmfby_revised_guidelines, p.55], the farmer must give immediate intimation (within 72 hours) by reporting to any one of the following: the insurance company, concerned bank, local agriculture department Govt./district officials, or through toll free number.",
+    "facts_ok": true,
+    "cited_gold": false
+  },
+  {
+    "id": "R016",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 5.285154342651367,
+    "latency": 238.08621764183044,
+    "answer": "Losses arising out of war and nuclear risks, malicious damage and other preventable risks shall be excluded. [pmfby_revised_guidelines, p.10]",
+    "facts_ok": true,
+    "cited_gold": false
+  },
+  {
+    "id": "R017",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 5.203167915344238,
+    "latency": 194.68048810958862,
+    "answer": "According to [pmfby_revised_guidelines, p.17], the Sum Insured per hectare for both loanee and non-loanee farmers is equal to the Scale of Finance as decided by the DLTC/SLTC, and would be pre-declared by SLCCCI and notified. The Scale of Finance plays a crucial role in determining the Sum Insured per hectare, and no other calculation of Scale of Finance is applicable.",
+    "facts_ok": true,
+    "cited_gold": false
+  },
+  {
+    "id": "R018",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 8.279159545898438,
+    "latency": 288.3401746749878,
+    "answer": "The main objectives of the Pradhan Mantri Fasal Bima Yojana (PMFBY) regarding stabilizing farmer income and encouraging modern farming practices are:\n\n* Stabilizing the income of farmers to ensure their continuance in farming [pmfby_operational_guidelines, p.6][I.d]\n* Encouraging farmers to adopt innovative and modern agricultural practices [pmfby_revised_guidelines, p.6][1.e] and [pmfby_operational_guidelines, p.6][I.c]\n\nNote: The sources [pmfby_revised_guidelines, p.6] and [pmfby_operational_guidelines, p.6] mention these objectives in slightly different wording, but the essence is the same.",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R019",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.584715366363525,
+    "latency": 191.5988941192627,
+    "answer": "Rs. 1 Lakh Crore [operational_guidelines_of_financing_facility_, p.7]",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R020",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 2.0892927646636963,
+    "latency": 197.58589577674866,
+    "answer": "According to [operational_guidelines_of_financing_facility_, p.5], the interest subvention rate is 3% per annum up to a limit of Rs. 2 crore. For loans beyond Rs. 2 crore, the interest subvention is limited up to Rs. 2 crore.",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R021",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.283993244171143,
+    "latency": 137.12435960769653,
+    "answer": "According to [operational_guidelines_of_financing_facility_, p.5], interest subvention is available for a maximum period of 7 years. \n\nThe maximum moratorium period is 2 years, as mentioned in [operational_guidelines_of_financing_facility_, p.5].",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R022",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 5.9907636642456055,
+    "latency": 148.36138677597046,
+    "answer": "The scheme that provides credit guarantee coverage for eligible borrowers under the Agriculture Infrastructure Fund is the Credit Guarantee Fund Trust for Micro and Small Enterprises (CGTMSE) scheme, for a loan up to Rs. 2 crore [operational_guidelines_of_financing_facility_, p.6].",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R024",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 7.076967239379883,
+    "latency": 207.36096239089966,
+    "answer": "According to [rbi_kcc_master_directions_2026, p.1], the RBI 2026 Commercial Banks Kisan Credit Card Master Directions shall be applicable to loans sanctioned under the KCC Scheme with effect from January 01, 2027.",
+    "facts_ok": false,
+    "cited_gold": true
+  },
+  {
+    "id": "R027",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.885243892669678,
+    "latency": 156.09434843063354,
+    "answer": "According to [rbi_kcc_master_directions_2026, p.4], the composite KCC limit is to be fixed for a period of six years.",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R029",
+    "answerable": true,
+    "status": "abstained",
+    "top_score": 4.447678089141846,
+    "latency": 133.20723366737366,
+    "answer": "I don't know based on the available documents.",
+    "facts_ok": false,
+    "cited_gold": false
+  },
+  {
+    "id": "R030",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.913429260253906,
+    "latency": 180.52645707130432,
+    "answer": "According to [rbi_kcc_master_directions_2026, p.5], banks shall fix the repayment period as per the cash flow / income generation pattern of the activity undertaken by the borrower.",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R032",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 7.925403118133545,
+    "latency": 164.86423659324646,
+    "answer": "The central government provides \u20b9190 per sample to cover costs for collection, testing, soil health card generation, and distribution. [shc_pib_2025, p.4]",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R033",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.7388811111450195,
+    "latency": 197.3043246269226,
+    "answer": "The Soil Health Card Scheme was merged into the Rashtriya Krishi Vikas Yojana (RKVY) scheme as its one component under the name 'Soil Health & Fertility' from the year 2022-23. [shc_pib_2025, p.2][shc_pib_2025, p.7][shc_pib_2025, p.7]",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R034",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 4.070337295532227,
+    "latency": 176.40332102775574,
+    "answer": "According to [shc_pib_2025, p.4], a Soil Health Card is issued once every 3 years.",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R035",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 8.724116325378418,
+    "latency": 200.3718798160553,
+    "answer": "According to [msp_kharif_2025_26, p.1], the highest absolute increase in MSP over the previous year has been recommended for nigerseed (Rs.820 per quintal) followed by Ragi (Rs.596 per quintal), Cotton (Rs.589 per quintal) and Sesamum (Rs.579 per quintal).",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R036",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 9.006528854370117,
+    "latency": 125.81125092506409,
+    "answer": "The highest absolute increase in MSP over the previous year has been recommended for Sunflower Seed (\u25a0 622 per quintal) followed by Cotton (Rs. 557 per quintal), Nigerseed (Rs.515 per quintal) and Sesamum (Rs.500 per quintal) [msp_kharif_2026_27, p.7][msp_kharif_2026_27, p.1].",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R038",
+    "answerable": true,
+    "status": "answered",
+    "top_score": 6.566082000732422,
+    "latency": 189.8502881526947,
+    "answer": "According to [msp_kharif_2026_27, p.12] and [msp_kharif_2026_27, p.6], during the period 2014-15 to 2025-26, procurement of paddy was 8418 LMT, while during the period 2004-05 to 2013-14, procurement of paddy was 4590 LMT.",
+    "facts_ok": true,
+    "cited_gold": true
+  },
+  {
+    "id": "R040",
+    "answerable": true,
+    "status": "abstained",
+    "top_score": 7.148230075836182,
+    "latency": 141.02283596992493,
+    "answer": "I don't know based on the available documents.",
+    "facts_ok": false,
+    "cited_gold": false
+  },
+  {
+    "id": "R041",
+    "answerable": false,
+    "status": "abstained",
+    "top_score": -2.9290499687194824,
+    "latency": 7.3354151248931885,
+    "answer": "I don't know based on the available documents."
+  },
+  {
+    "id": "R043",
+    "answerable": false,
+    "status": "abstained",
+    "top_score": -0.4549098610877991,
+    "latency": 7.05603814125061,
+    "answer": "I don't know based on the available documents."
+  },
+  {
+    "id": "R045",
+    "answerable": false,
+    "status": "abstained",
+    "top_score": 7.7811737060546875,
+    "latency": 22.719603300094604,
+    "answer": "I don't know based on the available documents."
+  },
+  {
+    "id": "R046",
+    "answerable": false,
+    "status": "abstained",
+    "top_score": 5.549958229064941,
+    "latency": 204.0395724773407,
+    "answer": "I don't know based on the available documents."
+  },
+  {
+    "id": "R047",
+    "answerable": false,
+    "status": "abstained",
+    "top_score": -1.730072021484375,
+    "latency": 12.996013641357422,
+    "answer": "I don't know based on the available documents."
+  },
+  {
+    "id": "R050",
+    "answerable": false,
+    "status": "abstained",
+    "top_score": -10.658519744873047,
+    "latency": 6.355990409851074,
+    "answer": "I don't know based on the available documents."
+  }
+]
