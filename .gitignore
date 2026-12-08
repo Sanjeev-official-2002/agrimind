@@ -4,3 +4,7 @@ data/raw/
 .env
 __pycache__/
 mlruns/
+
+# RAG rebuildable indexes
+data/index/*/faiss.index
+data/index/*/bm25.pkl
