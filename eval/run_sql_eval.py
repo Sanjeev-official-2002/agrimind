@@ -186,3 +186,16 @@ if __name__ == "__main__":
         eval_run("v3b_grounding", use_few_shot=True, max_retries=2, use_grounding=True)
     elif cmd == "v4":
         eval_run("v4_coder", model="qwen2.5-coder:7b", use_few_shot=True, max_retries=2, use_grounding=True)
+
+    elif cmd == "v3b_robustness":
+        rob_qs = json.load(open("eval/sql_robustness.json", encoding="utf-8"))
+        passed = 0
+        for idx, q in enumerate(rob_qs, 1):
+            res = run_sql_agent(q["question"], use_few_shot=True, max_retries=2, use_grounding=True)
+            ok = False
+            if res["status"] == "ok":
+                got_rows = [[_num(v) for v in r] for r in df_to_tuples(res["data"])]
+                ok = rows_equal([tuple(r) for r in got_rows], [tuple(r) for r in q["gold_result"]], ordered=False)
+            passed += int(ok)
+            print(f"[{idx}/8] {q['id']} -> {'PASS' if ok else 'FAIL'} [{res['status']}] | sql={res.get('sql')}")
+        print(f"=== v3b_robustness RESULTS: {passed}/8 ({passed/8*100:.1f}%) ===")

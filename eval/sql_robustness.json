@@ -1,0 +1,90 @@
+[
+  {
+    "id": "R01",
+    "difficulty": "robustness",
+    "question": "What was the average modal_price of Onion in Maharastra in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "2441.31"
+      ]
+    ]
+  },
+  {
+    "id": "R02",
+    "difficulty": "robustness",
+    "question": "What was the average modal_price of Potato in Karnatka in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Karnataka' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "2398.05"
+      ]
+    ]
+  },
+  {
+    "id": "R03",
+    "difficulty": "robustness",
+    "question": "What was the average modal_price of tomatoes in Karnataka in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Karnataka' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "1980.5"
+      ]
+    ]
+  },
+  {
+    "id": "R04",
+    "difficulty": "robustness",
+    "question": "What was the average modal_price of onions in Maharashtra in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "2441.31"
+      ]
+    ]
+  },
+  {
+    "id": "R05",
+    "difficulty": "robustness",
+    "question": "What was the average modal_price of Onion in Kholapur district in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.district = 'Kolhapur' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "2326.33"
+      ]
+    ]
+  },
+  {
+    "id": "R06",
+    "difficulty": "robustness",
+    "question": "What was the average modal_price of Tomato in Belagavi district in 2024?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.district = 'Belgaum' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "3323.98"
+      ]
+    ]
+  },
+  {
+    "id": "R07",
+    "difficulty": "robustness",
+    "question": "what was the average modal price of potato in maharashtra in 2023?",
+    "gold_sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_modal FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2023 AND NOT f.is_outlier;",
+    "gold_result": [
+      [
+        "1348.3"
+      ]
+    ]
+  },
+  {
+    "id": "R08",
+    "difficulty": "robustness",
+    "question": "What was the total rainfall in mm in Tamilnadu during 2024?",
+    "gold_sql": "SELECT ROUND(SUM(rain_mm), 2) AS total_rain FROM fact_rainfall WHERE state = 'Tamil Nadu' AND year = 2024;",
+    "gold_result": [
+      [
+        "1656.6"
+      ]
+    ]
+  }
+]

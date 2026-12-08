@@ -2,13 +2,37 @@
 import re
 import duckdb
 
-ALIASES = {
-    "bangalore": ("district", "Bangalore"),
-    "bengaluru": ("district", "Bangalore"),
-    "banglore": ("district", "Bangalore"),
-    "mysore": ("district", "Mysore"),
-    "mysuru": ("district", "Mysore"),
-    "bombay": ("district", "Mumbai"),
+INDEPENDENT_INDIAN_VARIANTS = {
+    "bengaluru": "Bangalore",
+    "bangalore": "Bangalore",
+    "banglore": "Bangalore",
+    "mysuru": "Mysore",
+    "mysore": "Mysore",
+    "mumbai": "Mumbai",
+    "bombay": "Mumbai",
+    "belagavi": "Belgaum",
+    "belgaum": "Belgaum",
+    "kalaburagi": "Gulbarga",
+    "gulbarga": "Gulbarga",
+    "shivamogga": "Shimoga",
+    "shimoga": "Shimoga",
+    "tumakuru": "Tumkur",
+    "tumkur": "Tumkur",
+    "hubballi": "Hubli",
+    "vijayapura": "Bijapur",
+    "bijapur": "Bijapur",
+    "mangaluru": "Mangalore",
+    "mangalore": "Mangalore",
+    "poona": "Pune",
+    "pune": "Pune",
+    "chhatrapati sambhajinagar": "Aurangabad",
+    "aurangabad": "Aurangabad",
+    "tiruchirappalli": "Trichy",
+    "chennai": "Chennai",
+    "madras": "Chennai",
+    "coimbatore": "Coimbatore",
+    "kovai": "Coimbatore",
+    "madurai": "Madurai",
 }
 
 STOPWORDS = {
@@ -35,6 +59,14 @@ class Grounder:
         self.low = {c: {v.lower(): v for v in vs} for c, vs in self.vals.items()}
         self.all_exact = {k for low in self.low.values() for k in low}
 
+        self.aliases = {}
+        dist_low = self.low["district"]
+        for variant, target in INDEPENDENT_INDIAN_VARIANTS.items():
+            if target.lower() in dist_low:
+                self.aliases[variant] = ("district", dist_low[target.lower()])
+            elif variant in dist_low:
+                self.aliases[variant] = ("district", dist_low[variant])
+
     def hints(self, question: str) -> str:
         words = re.findall(r"[A-Za-z0-9]+", question)
         grams = {" ".join(words[i:i + n]) for n in (1, 2, 3) for i in range(len(words) - n + 1)}
@@ -44,18 +76,17 @@ class Grounder:
             gl = g.lower()
             if len(gl) < 4 or gl in STOPWORDS or gl in seen or gl in self.all_exact:
                 continue
-            # Skip multi-word grams whose words are already exact DB values or stopwords
             toks = gl.split()
             if len(toks) > 1 and any(t in self.all_exact for t in toks):
                 continue
-            if gl in ALIASES:
-                col, val = ALIASES[gl]
+            if gl in self.aliases:
+                col, val = self.aliases[gl]
                 if gl != val.lower():
                     out.append(f"'{g}' is stored as {col} = '{val}'")
                 seen.add(gl)
                 continue
             for col, low in self.low.items():
-                m = difflib.get_close_matches(gl, low.keys(), n=1, cutoff=0.88)
+                m = difflib.get_close_matches(gl, low.keys(), n=1, cutoff=0.84)
                 if m:
                     out.append(f"'{g}' is probably {col} = '{low[m[0]]}'")
                     seen.add(gl)
@@ -67,8 +98,8 @@ class Grounder:
         notes = []
         for lit in literals:
             ll = lit.lower()
-            if ll in ALIASES:
-                col, val = ALIASES[ll]
+            if ll in self.aliases:
+                col, val = self.aliases[ll]
                 if lit != val:
                     notes.append(f"'{lit}' is not a {col} value; stored spelling is '{val}'")
                 continue

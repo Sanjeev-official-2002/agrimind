@@ -3,7 +3,7 @@ import urllib.error
 import json
 
 OLLAMA_URL = "http://127.0.0.1:11434/api/generate"
-DEFAULT_MODEL = "llama3.1:8b"
+DEFAULT_MODEL = "qwen2.5-coder:7b"
 
 def ask_llm(prompt: str, system: str = "", model: str = DEFAULT_MODEL, temperature: float = 0.0, timeout: int = 120) -> str:
     payload = {

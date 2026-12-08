@@ -1,0 +1,2045 @@
+[
+  {
+    "id": "E01",
+    "difficulty": "easy",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": 120.2
+  },
+  {
+    "id": "E02",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT c.commodity_name FROM dim_commodity c",
+    "reason": "",
+    "rows": [
+      [
+        "Onion"
+      ],
+      [
+        "Potato"
+      ],
+      [
+        "Tomato"
+      ]
+    ],
+    "latency_s": 23.6
+  },
+  {
+    "id": "E03",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT DISTINCT l.state FROM dim_location l",
+    "reason": "",
+    "rows": [
+      [
+        "Tamil Nadu"
+      ],
+      [
+        "Karnataka"
+      ],
+      [
+        "Maharashtra"
+      ]
+    ],
+    "latency_s": 4.6
+  },
+  {
+    "id": "E04",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(DISTINCT l.market) AS markets FROM dim_location l",
+    "reason": "",
+    "rows": [
+      [
+        448.0
+      ]
+    ],
+    "latency_s": 7.4
+  },
+  {
+    "id": "E05",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT MIN(f.price_date) AS earliest_date, MAX(f.price_date) AS latest_date FROM fact_prices f",
+    "reason": "",
+    "rows": [
+      [
+        "2021-01-01",
+        "2025-10-30"
+      ]
+    ],
+    "latency_s": 9.4
+  },
+  {
+    "id": "E06",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(*) AS records FROM fact_prices WHERE is_outlier = TRUE",
+    "reason": "",
+    "rows": [
+      [
+        1288.0
+      ]
+    ],
+    "latency_s": 7.0
+  },
+  {
+    "id": "E07",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier",
+    "reason": "",
+    "rows": [
+      [
+        3028.96
+      ]
+    ],
+    "latency_s": 25.5
+  },
+  {
+    "id": "E08",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT ROUND(MAX(f.modal_price), 2) AS max_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND NOT f.is_outlier",
+    "reason": "",
+    "rows": [
+      [
+        9500.0
+      ]
+    ],
+    "latency_s": 23.9
+  },
+  {
+    "id": "E09",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT ROUND(MIN(f.min_price), 2) AS min_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Karnataka' AND NOT f.is_outlier",
+    "reason": "",
+    "rows": [
+      [
+        20.0
+      ]
+    ],
+    "latency_s": 23.2
+  },
+  {
+    "id": "E10",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(DISTINCT l.market) AS markets FROM dim_location l WHERE l.state = 'Karnataka'",
+    "reason": "",
+    "rows": [
+      [
+        66.0
+      ]
+    ],
+    "latency_s": 10.0
+  },
+  {
+    "id": "E11",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(DISTINCT l.district) AS districts FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE l.state = 'Maharashtra'",
+    "reason": "",
+    "rows": [
+      [
+        25.0
+      ]
+    ],
+    "latency_s": 20.1
+  },
+  {
+    "id": "E12",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT ROUND(SUM(r.rain_mm), 2) AS total_rainfall FROM fact_rainfall r WHERE r.state = 'Karnataka' AND r.year = 2024",
+    "reason": "",
+    "rows": [
+      [
+        1000.1
+      ]
+    ],
+    "latency_s": 46.3
+  },
+  {
+    "id": "E13",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT COUNT(*) AS records FROM fact_prices f JOIN dim_location l ON f.location_id = l.location_id WHERE l.state = 'Tamil Nadu'",
+    "reason": "",
+    "rows": [
+      [
+        200400.0
+      ]
+    ],
+    "latency_s": 16.9
+  },
+  {
+    "id": "E14",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT MIN(f.price_date) AS earliest_price_date FROM fact_prices f JOIN dim_location l ON f.location_id = l.location_id WHERE l.state = 'Tamil Nadu'",
+    "reason": "",
+    "rows": [
+      [
+        "2023-08-17"
+      ]
+    ],
+    "latency_s": 21.5
+  },
+  {
+    "id": "E15",
+    "difficulty": "easy",
+    "status": "ok",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2025 AND NOT f.is_outlier",
+    "reason": "",
+    "rows": [
+      [
+        1588.18
+      ]
+    ],
+    "latency_s": 39.6
+  },
+  {
+    "id": "M01",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT c.commodity_name, ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id WHERE NOT f.is_outlier GROUP BY c.commodity_name ORDER BY avg_price DESC",
+    "reason": "",
+    "rows": [
+      [
+        "Potato",
+        3191.02
+      ],
+      [
+        "Onion",
+        2875.13
+      ],
+      [
+        "Tomato",
+        2189.52
+      ]
+    ],
+    "latency_s": 23.2
+  },
+  {
+    "id": "M02",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT YEAR(f.price_date) AS year, ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND YEAR(f.price_date) BETWEEN 2021 AND 2025 AND NOT f.is_outlier GROUP BY 1 ORDER BY 1",
+    "reason": "",
+    "rows": [
+      [
+        2021.0,
+        1750.8
+      ],
+      [
+        2022.0,
+        1305.59
+      ],
+      [
+        2023.0,
+        1424.72
+      ],
+      [
+        2024.0,
+        2441.31
+      ],
+      [
+        2025.0,
+        1409.15
+      ]
+    ],
+    "latency_s": 38.7
+  },
+  {
+    "id": "M03",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT l.district, ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Karnataka' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier GROUP BY l.district ORDER BY avg_price DESC LIMIT 5",
+    "reason": "",
+    "rows": [
+      [
+        "Belgaum",
+        3323.98
+      ],
+      [
+        "Udupi",
+        3125.0
+      ],
+      [
+        "Bangalore",
+        2535.2
+      ],
+      [
+        "Hassan",
+        2174.2
+      ],
+      [
+        "Bangalore Rural",
+        2099.36
+      ]
+    ],
+    "latency_s": 37.9
+  },
+  {
+    "id": "M04",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT l.market, ROUND(SUM(f.arrival_qty), 2) AS total_arrival FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2024 GROUP BY l.market ORDER BY total_arrival DESC LIMIT 5",
+    "reason": "",
+    "rows": [
+      [
+        "Market_176",
+        632663.5
+      ],
+      [
+        "Market_153",
+        384802.3
+      ],
+      [
+        "Market_172",
+        275370.3
+      ],
+      [
+        "Market_170",
+        240587.9
+      ],
+      [
+        "Market_3108",
+        228475.1
+      ]
+    ],
+    "latency_s": 35.4
+  },
+  {
+    "id": "M05",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT YEAR(f.price_date) AS year, MONTH(f.price_date) AS month, ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Karnataka' AND YEAR(f.price_date) = 2023 AND NOT f.is_outlier GROUP BY 1, 2",
+    "reason": "",
+    "rows": [
+      [
+        2023.0,
+        1.0,
+        1419.93
+      ],
+      [
+        2023.0,
+        2.0,
+        1527.05
+      ],
+      [
+        2023.0,
+        3.0,
+        1251.19
+      ],
+      [
+        2023.0,
+        4.0,
+        742.35
+      ],
+      [
+        2023.0,
+        5.0,
+        1024.4
+      ],
+      [
+        2023.0,
+        6.0,
+        2541.98
+      ],
+      [
+        2023.0,
+        7.0,
+        5768.86
+      ],
+      [
+        2023.0,
+        8.0,
+        3275.25
+      ],
+      [
+        2023.0,
+        9.0,
+        879.17
+      ],
+      [
+        2023.0,
+        10.0,
+        836.53
+      ],
+      [
+        2023.0,
+        11.0,
+        1725.62
+      ],
+      [
+        2023.0,
+        12.0,
+        1720.05
+      ]
+    ],
+    "latency_s": 41.5
+  },
+  {
+    "id": "M06",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_price, l.state FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier GROUP BY l.state",
+    "reason": "",
+    "rows": [
+      [
+        2398.05,
+        "Karnataka"
+      ],
+      [
+        4924.11,
+        "Tamil Nadu"
+      ],
+      [
+        2159.35,
+        "Maharashtra"
+      ]
+    ],
+    "latency_s": 30.4
+  },
+  {
+    "id": "M07",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT l.state, YEAR(f.price_date) AS year, COUNT(DISTINCT f.price_date) AS price_records FROM fact_prices f JOIN dim_location l ON f.location_id = l.location_id GROUP BY 1, 2",
+    "reason": "",
+    "rows": [
+      [
+        "Tamil Nadu",
+        2025.0,
+        287.0
+      ],
+      [
+        "Maharashtra",
+        2025.0,
+        301.0
+      ],
+      [
+        "Karnataka",
+        2023.0,
+        364.0
+      ],
+      [
+        "Maharashtra",
+        2022.0,
+        365.0
+      ],
+      [
+        "Maharashtra",
+        2021.0,
+        365.0
+      ],
+      [
+        "Karnataka",
+        2022.0,
+        365.0
+      ],
+      [
+        "Maharashtra",
+        2023.0,
+        363.0
+      ],
+      [
+        "Tamil Nadu",
+        2024.0,
+        198.0
+      ],
+      [
+        "Maharashtra",
+        2024.0,
+        349.0
+      ],
+      [
+        "Karnataka",
+        2025.0,
+        296.0
+      ],
+      [
+        "Tamil Nadu",
+        2023.0,
+        18.0
+      ],
+      [
+        "Karnataka",
+        2021.0,
+        365.0
+      ],
+      [
+        "Karnataka",
+        2024.0,
+        346.0
+      ]
+    ],
+    "latency_s": 18.6
+  },
+  {
+    "id": "M08",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT r.month, ROUND(MAX(r.rain_mm), 2) AS max_rain_mm FROM fact_rainfall r WHERE r.state = 'Maharashtra' AND r.year = 2023 GROUP BY r.month ORDER BY max_rain_mm DESC LIMIT 1",
+    "reason": "",
+    "rows": [
+      [
+        9.0,
+        301.9
+      ]
+    ],
+    "latency_s": 93.4
+  },
+  {
+    "id": "M09",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT c.commodity_name, f.variety, COUNT(*) AS records FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND NOT f.is_outlier GROUP BY 1, 2 ORDER BY 3 DESC LIMIT 5",
+    "reason": "",
+    "rows": [
+      [
+        "Onion",
+        "All",
+        68125.0
+      ]
+    ],
+    "latency_s": 33.3
+  },
+  {
+    "id": "M10",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT c.commodity_name, ROUND(AVG(f.max_price - f.min_price), 2) AS avg_daily_price_spread \nFROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id \nWHERE YEAR(f.price_date) = 2024 AND NOT f.is_outlier GROUP BY c.commodity_name",
+    "reason": "",
+    "rows": [
+      [
+        "Tomato",
+        697.42
+      ],
+      [
+        "Potato",
+        669.83
+      ],
+      [
+        "Onion",
+        1100.83
+      ]
+    ],
+    "latency_s": 28.0
+  },
+  {
+    "id": "M11",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT l.district, COUNT(DISTINCT f.price_date) AS records FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Tamil Nadu' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier GROUP BY l.district ORDER BY records DESC LIMIT 5",
+    "reason": "",
+    "rows": [
+      [
+        "Salem",
+        186.0
+      ],
+      [
+        "Pudukkottai",
+        182.0
+      ],
+      [
+        "Viluppuram",
+        182.0
+      ],
+      [
+        "Namakkal",
+        182.0
+      ],
+      [
+        "Karur",
+        182.0
+      ]
+    ],
+    "latency_s": 37.0
+  },
+  {
+    "id": "M12",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT ROUND(SUM(r.rain_mm), 2) AS total_rainfall, l.state FROM fact_rainfall r JOIN dim_location l ON r.state = l.state WHERE r.year = 2024 GROUP BY l.state",
+    "reason": "",
+    "rows": [
+      [
+        66006.6,
+        "Karnataka"
+      ],
+      [
+        429059.4,
+        "Tamil Nadu"
+      ],
+      [
+        182233.6,
+        "Maharashtra"
+      ]
+    ],
+    "latency_s": 54.0
+  },
+  {
+    "id": "M13",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT l.market FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE l.state = 'Karnataka' AND YEAR(f.price_date) = 2024 AND c.commodity_name IN ('Tomato', 'Onion', 'Potato') GROUP BY l.market HAVING COUNT(DISTINCT c.commodity_name) = 3",
+    "reason": "",
+    "rows": [
+      [
+        "Market_729"
+      ],
+      [
+        "Market_762"
+      ],
+      [
+        "Market_514"
+      ],
+      [
+        "Market_770"
+      ],
+      [
+        "Market_122"
+      ],
+      [
+        "Market_513"
+      ],
+      [
+        "Market_765"
+      ],
+      [
+        "Market_525"
+      ],
+      [
+        "Market_3978"
+      ],
+      [
+        "Market_123"
+      ],
+      [
+        "Market_763"
+      ],
+      [
+        "Market_521"
+      ],
+      [
+        "Market_737"
+      ],
+      [
+        "Market_120"
+      ],
+      [
+        "Market_771"
+      ],
+      [
+        "Market_781"
+      ],
+      [
+        "Market_114"
+      ],
+      [
+        "Market_121"
+      ],
+      [
+        "Market_756"
+      ],
+      [
+        "Market_772"
+      ],
+      [
+        "Market_109"
+      ],
+      [
+        "Market_773"
+      ],
+      [
+        "Market_858"
+      ]
+    ],
+    "latency_s": 35.9
+  },
+  {
+    "id": "M14",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY f.modal_price) , 2) AS median_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Karnataka' AND YEAR(f.price_date) = 2025 AND NOT f.is_outlier",
+    "reason": "",
+    "rows": [
+      [
+        2000.0
+      ]
+    ],
+    "latency_s": 36.8
+  },
+  {
+    "id": "M15",
+    "difficulty": "medium",
+    "status": "ok",
+    "sql": "SELECT c.commodity_name, COUNT(f.is_outlier) AS outlier_count FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id GROUP BY c.commodity_name",
+    "reason": "",
+    "rows": [
+      [
+        "Onion",
+        157064.0
+      ],
+      [
+        "Potato",
+        106296.0
+      ],
+      [
+        "Tomato",
+        148258.0
+      ]
+    ],
+    "latency_s": 17.3
+  },
+  {
+    "id": "H01",
+    "difficulty": "hard",
+    "status": "ok",
+    "sql": "SELECT mp.mth, mp.avg_price, ROUND(r.rain_mm, 2) AS rain_mm FROM (SELECT YEAR(f.price_date) AS yr, MONTH(f.price_date) AS mth, ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier GROUP BY 1, 2) mp JOIN fact_rainfall r ON r.state = 'Maharashtra' AND r.year = mp.yr AND r.month = mp.mth ORDER BY mp.mth",
+    "reason": "",
+    "rows": [
+      [
+        1.0,
+        1451.82,
+        5.2
+      ],
+      [
+        2.0,
+        1254.23,
+        1.1
+      ],
+      [
+        3.0,
+        1347.63,
+        0.1
+      ],
+      [
+        4.0,
+        1233.94,
+        9.6
+      ],
+      [
+        5.0,
+        1460.05,
+        37.2
+      ],
+      [
+        6.0,
+        2297.91,
+        340.4
+      ],
+      [
+        7.0,
+        2585.32,
+        448.2
+      ],
+      [
+        8.0,
+        3082.42,
+        235.7
+      ],
+      [
+        9.0,
+        3798.79,
+        230.5
+      ],
+      [
+        10.0,
+        3505.74,
+        98.1
+      ],
+      [
+        11.0,
+        3963.43,
+        0.0
+      ],
+      [
+        12.0,
+        3054.99,
+        17.6
+      ]
+    ],
+    "latency_s": 61.3
+  },
+  {
+    "id": "H02",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": "SELECT \n  ROUND(AVG(f.modal_price), 2) AS avg_price,\n  ROUND(AVG(f.modal_price) - LAG(AVG(f.modal_price), 1, 0) OVER (PARTITION BY l.state ORDER BY f.price_date), 2) AS mth_change\nFROM \n  fact_prices f \nJOIN \n  dim_commodity c ON f.commodity_id = c.commodity_id \nJOIN \n  dim_location l ON f.location_id = l.location_id \nWHERE \n  c.commodity_name = 'Tomato' \n  AND l.state = 'Karnataka' \n  AND YEAR(f.price_date) = 2024 \n  AND NOT f.is_outlier",
+    "reason": "Binder Error: column \"state\" must appear in the GROUP BY clause or must be part of an aggregate function.\nEither add it to the GROUP BY list, or use ANY_VALUE(\"state\") if the exact value of \"state\" is not important.\n\nLINE 3: ..._price) - LAG(AVG(f.modal_price), 1, 0) OVER (PARTITION BY l.state ORDER BY f.price_date), 2) AS mth_change\n                                                                      ^^^^^^^",
+    "rows": null,
+    "latency_s": 242.7
+  },
+  {
+    "id": "H03",
+    "difficulty": "hard",
+    "status": "ok",
+    "sql": "SELECT c.commodity_name, YEAR(f.price_date) AS year, MONTH(f.price_date) AS month, ROUND(MAX(avg_price), 2) AS max_avg_price \nFROM (SELECT YEAR(f.price_date) AS yr, MONTH(f.price_date) AS mth, ROUND(AVG(f.modal_price), 2) AS avg_price \n      FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id \n      WHERE l.state = 'Karnataka' AND NOT f.is_outlier GROUP BY 1, 2) AS sub \nJOIN fact_prices f ON YEAR(f.price_date) = sub.yr AND MONTH(f.price_date) = sub.mth \nJOIN dim_commodity c ON f.commodity_id = c.commodity_id \nJOIN dim_location l ON f.location_id = l.location_id \nGROUP BY c.commodity_name, YEAR(f.price_date), MONTH(f.price_date)",
+    "reason": "",
+    "rows": [
+      [
+        "Tomato",
+        2024.0,
+        9.0,
+        2523.03
+      ],
+      [
+        "Tomato",
+        2025.0,
+        3.0,
+        1422.12
+      ],
+      [
+        "Tomato",
+        2025.0,
+        6.0,
+        1665.05
+      ],
+      [
+        "Onion",
+        2021.0,
+        10.0,
+        1996.99
+      ],
+      [
+        "Onion",
+        2023.0,
+        8.0,
+        2509.32
+      ],
+      [
+        "Onion",
+        2024.0,
+        2.0,
+        1481.36
+      ],
+      [
+        "Onion",
+        2025.0,
+        8.0,
+        2119.38
+      ],
+      [
+        "Potato",
+        2022.0,
+        7.0,
+        1469.84
+      ],
+      [
+        "Potato",
+        2023.0,
+        7.0,
+        3312.52
+      ],
+      [
+        "Tomato",
+        2021.0,
+        1.0,
+        1750.41
+      ],
+      [
+        "Tomato",
+        2022.0,
+        2.0,
+        1466.71
+      ],
+      [
+        "Tomato",
+        2024.0,
+        5.0,
+        2028.38
+      ],
+      [
+        "Onion",
+        2022.0,
+        11.0,
+        1667.77
+      ],
+      [
+        "Onion",
+        2024.0,
+        5.0,
+        2028.38
+      ],
+      [
+        "Onion",
+        2024.0,
+        9.0,
+        2523.03
+      ],
+      [
+        "Potato",
+        2021.0,
+        11.0,
+        2742.81
+      ],
+      [
+        "Potato",
+        2022.0,
+        4.0,
+        1597.05
+      ],
+      [
+        "Potato",
+        2023.0,
+        4.0,
+        1039.1
+      ],
+      [
+        "Potato",
+        2024.0,
+        3.0,
+        1402.34
+      ],
+      [
+        "Potato",
+        2024.0,
+        6.0,
+        2937.97
+      ],
+      [
+        "Potato",
+        2025.0,
+        1.0,
+        1838.2
+      ],
+      [
+        "Tomato",
+        2021.0,
+        12.0,
+        2809.84
+      ],
+      [
+        "Tomato",
+        2022.0,
+        5.0,
+        2788.63
+      ],
+      [
+        "Tomato",
+        2022.0,
+        9.0,
+        1945.34
+      ],
+      [
+        "Tomato",
+        2024.0,
+        2.0,
+        1481.36
+      ],
+      [
+        "Tomato",
+        2024.0,
+        7.0,
+        2984.0
+      ],
+      [
+        "Onion",
+        2022.0,
+        3.0,
+        1214.84
+      ],
+      [
+        "Onion",
+        2022.0,
+        6.0,
+        2579.04
+      ],
+      [
+        "Onion",
+        2024.0,
+        4.0,
+        1648.43
+      ],
+      [
+        "Potato",
+        2021.0,
+        3.0,
+        1298.43
+      ],
+      [
+        "Potato",
+        2021.0,
+        6.0,
+        1260.23
+      ],
+      [
+        "Potato",
+        2022.0,
+        5.0,
+        2788.63
+      ],
+      [
+        "Potato",
+        2022.0,
+        9.0,
+        1945.34
+      ],
+      [
+        "Potato",
+        2023.0,
+        5.0,
+        1200.5
+      ],
+      [
+        "Potato",
+        2023.0,
+        9.0,
+        1464.62
+      ],
+      [
+        "Potato",
+        2024.0,
+        11.0,
+        2568.67
+      ],
+      [
+        "Tomato",
+        2022.0,
+        4.0,
+        1597.05
+      ],
+      [
+        "Tomato",
+        2023.0,
+        12.0,
+        1771.33
+      ],
+      [
+        "Onion",
+        2022.0,
+        10.0,
+        2077.69
+      ],
+      [
+        "Potato",
+        2021.0,
+        10.0,
+        1996.99
+      ],
+      [
+        "Potato",
+        2022.0,
+        1.0,
+        1944.4
+      ],
+      [
+        "Potato",
+        2023.0,
+        1.0,
+        1687.28
+      ],
+      [
+        "Potato",
+        2024.0,
+        8.0,
+        2064.75
+      ],
+      [
+        "Potato",
+        2025.0,
+        4.0,
+        1386.27
+      ],
+      [
+        "Tomato",
+        2021.0,
+        7.0,
+        1397.32
+      ],
+      [
+        "Tomato",
+        2023.0,
+        2.0,
+        1595.09
+      ],
+      [
+        "Tomato",
+        2025.0,
+        10.0,
+        1484.2
+      ],
+      [
+        "Onion",
+        2021.0,
+        3.0,
+        1298.43
+      ],
+      [
+        "Onion",
+        2021.0,
+        6.0,
+        1260.23
+      ],
+      [
+        "Onion",
+        2023.0,
+        11.0,
+        2331.36
+      ],
+      [
+        "Onion",
+        2024.0,
+        12.0,
+        2610.09
+      ],
+      [
+        "Potato",
+        2025.0,
+        2.0,
+        1778.17
+      ],
+      [
+        "Tomato",
+        2021.0,
+        5.0,
+        1065.1
+      ],
+      [
+        "Tomato",
+        2021.0,
+        9.0,
+        1269.04
+      ],
+      [
+        "Tomato",
+        2022.0,
+        12.0,
+        1545.69
+      ],
+      [
+        "Tomato",
+        2023.0,
+        4.0,
+        1039.1
+      ],
+      [
+        "Tomato",
+        2024.0,
+        1.0,
+        1720.45
+      ],
+      [
+        "Tomato",
+        2024.0,
+        8.0,
+        2064.75
+      ],
+      [
+        "Onion",
+        2021.0,
+        4.0,
+        1037.74
+      ],
+      [
+        "Onion",
+        2022.0,
+        12.0,
+        1545.69
+      ],
+      [
+        "Onion",
+        2023.0,
+        5.0,
+        1200.5
+      ],
+      [
+        "Onion",
+        2023.0,
+        9.0,
+        1464.62
+      ],
+      [
+        "Onion",
+        2025.0,
+        5.0,
+        1477.17
+      ],
+      [
+        "Onion",
+        2025.0,
+        9.0,
+        1569.41
+      ],
+      [
+        "Potato",
+        2021.0,
+        12.0,
+        2809.84
+      ],
+      [
+        "Tomato",
+        2021.0,
+        11.0,
+        2742.81
+      ],
+      [
+        "Tomato",
+        2023.0,
+        3.0,
+        1319.32
+      ],
+      [
+        "Tomato",
+        2023.0,
+        6.0,
+        1969.95
+      ],
+      [
+        "Tomato",
+        2024.0,
+        10.0,
+        3036.06
+      ],
+      [
+        "Tomato",
+        2025.0,
+        1.0,
+        1838.2
+      ],
+      [
+        "Onion",
+        2021.0,
+        5.0,
+        1065.1
+      ],
+      [
+        "Onion",
+        2021.0,
+        9.0,
+        1269.04
+      ],
+      [
+        "Onion",
+        2023.0,
+        4.0,
+        1039.1
+      ],
+      [
+        "Onion",
+        2025.0,
+        4.0,
+        1386.27
+      ],
+      [
+        "Potato",
+        2024.0,
+        12.0,
+        2610.09
+      ],
+      [
+        "Tomato",
+        2021.0,
+        3.0,
+        1298.43
+      ],
+      [
+        "Tomato",
+        2021.0,
+        6.0,
+        1260.23
+      ],
+      [
+        "Tomato",
+        2023.0,
+        11.0,
+        2331.36
+      ],
+      [
+        "Tomato",
+        2025.0,
+        2.0,
+        1778.17
+      ],
+      [
+        "Onion",
+        2021.0,
+        12.0,
+        2809.84
+      ],
+      [
+        "Onion",
+        2022.0,
+        4.0,
+        1597.05
+      ],
+      [
+        "Onion",
+        2024.0,
+        3.0,
+        1402.34
+      ],
+      [
+        "Onion",
+        2024.0,
+        6.0,
+        2937.97
+      ],
+      [
+        "Potato",
+        2021.0,
+        4.0,
+        1037.74
+      ],
+      [
+        "Potato",
+        2022.0,
+        11.0,
+        1667.77
+      ],
+      [
+        "Potato",
+        2023.0,
+        11.0,
+        2331.36
+      ],
+      [
+        "Potato",
+        2024.0,
+        5.0,
+        2028.38
+      ],
+      [
+        "Potato",
+        2024.0,
+        9.0,
+        2523.03
+      ],
+      [
+        "Potato",
+        2025.0,
+        10.0,
+        1484.2
+      ],
+      [
+        "Tomato",
+        2022.0,
+        3.0,
+        1214.84
+      ],
+      [
+        "Tomato",
+        2022.0,
+        6.0,
+        2579.04
+      ],
+      [
+        "Tomato",
+        2024.0,
+        11.0,
+        2568.67
+      ],
+      [
+        "Tomato",
+        2025.0,
+        4.0,
+        1386.27
+      ],
+      [
+        "Onion",
+        2022.0,
+        2.0,
+        1466.71
+      ],
+      [
+        "Onion",
+        2023.0,
+        1.0,
+        1687.28
+      ],
+      [
+        "Onion",
+        2025.0,
+        1.0,
+        1838.2
+      ],
+      [
+        "Potato",
+        2021.0,
+        2.0,
+        1855.39
+      ],
+      [
+        "Potato",
+        2024.0,
+        7.0,
+        2984.0
+      ],
+      [
+        "Tomato",
+        2021.0,
+        8.0,
+        1329.08
+      ],
+      [
+        "Tomato",
+        2023.0,
+        10.0,
+        1598.87
+      ],
+      [
+        "Tomato",
+        2025.0,
+        8.0,
+        2119.38
+      ],
+      [
+        "Onion",
+        2021.0,
+        11.0,
+        2742.81
+      ],
+      [
+        "Onion",
+        2023.0,
+        3.0,
+        1319.32
+      ],
+      [
+        "Onion",
+        2023.0,
+        6.0,
+        1969.95
+      ],
+      [
+        "Onion",
+        2025.0,
+        3.0,
+        1422.12
+      ],
+      [
+        "Onion",
+        2025.0,
+        6.0,
+        1665.05
+      ],
+      [
+        "Potato",
+        2022.0,
+        12.0,
+        1545.69
+      ],
+      [
+        "Potato",
+        2023.0,
+        12.0,
+        1771.33
+      ],
+      [
+        "Potato",
+        2025.0,
+        7.0,
+        1828.53
+      ],
+      [
+        "Tomato",
+        2021.0,
+        4.0,
+        1037.74
+      ],
+      [
+        "Tomato",
+        2023.0,
+        5.0,
+        1200.5
+      ],
+      [
+        "Tomato",
+        2023.0,
+        9.0,
+        1464.62
+      ],
+      [
+        "Onion",
+        2021.0,
+        2.0,
+        1855.39
+      ],
+      [
+        "Onion",
+        2023.0,
+        7.0,
+        3312.52
+      ],
+      [
+        "Onion",
+        2024.0,
+        10.0,
+        3036.06
+      ],
+      [
+        "Onion",
+        2025.0,
+        7.0,
+        1828.53
+      ],
+      [
+        "Potato",
+        2022.0,
+        8.0,
+        1433.69
+      ],
+      [
+        "Potato",
+        2023.0,
+        8.0,
+        2509.32
+      ],
+      [
+        "Potato",
+        2024.0,
+        1.0,
+        1720.45
+      ],
+      [
+        "Potato",
+        2025.0,
+        3.0,
+        1422.12
+      ],
+      [
+        "Potato",
+        2025.0,
+        6.0,
+        1665.05
+      ],
+      [
+        "Tomato",
+        2022.0,
+        10.0,
+        2077.69
+      ],
+      [
+        "Tomato",
+        2025.0,
+        7.0,
+        1828.53
+      ],
+      [
+        "Onion",
+        2022.0,
+        5.0,
+        2788.63
+      ],
+      [
+        "Onion",
+        2022.0,
+        9.0,
+        1945.34
+      ],
+      [
+        "Onion",
+        2024.0,
+        11.0,
+        2568.67
+      ],
+      [
+        "Potato",
+        2021.0,
+        5.0,
+        1065.1
+      ],
+      [
+        "Potato",
+        2021.0,
+        9.0,
+        1269.04
+      ],
+      [
+        "Potato",
+        2022.0,
+        3.0,
+        1214.84
+      ],
+      [
+        "Potato",
+        2022.0,
+        6.0,
+        2579.04
+      ],
+      [
+        "Potato",
+        2023.0,
+        3.0,
+        1319.32
+      ],
+      [
+        "Potato",
+        2023.0,
+        6.0,
+        1969.95
+      ],
+      [
+        "Potato",
+        2024.0,
+        4.0,
+        1648.43
+      ],
+      [
+        "Potato",
+        2025.0,
+        8.0,
+        2119.38
+      ],
+      [
+        "Tomato",
+        2022.0,
+        11.0,
+        1667.77
+      ],
+      [
+        "Onion",
+        2021.0,
+        8.0,
+        1329.08
+      ],
+      [
+        "Onion",
+        2023.0,
+        10.0,
+        1598.87
+      ],
+      [
+        "Onion",
+        2024.0,
+        7.0,
+        2984.0
+      ],
+      [
+        "Onion",
+        2025.0,
+        10.0,
+        1484.2
+      ],
+      [
+        "Potato",
+        2022.0,
+        2.0,
+        1466.71
+      ],
+      [
+        "Potato",
+        2023.0,
+        2.0,
+        1595.09
+      ],
+      [
+        "Tomato",
+        2022.0,
+        7.0,
+        1469.84
+      ],
+      [
+        "Tomato",
+        2023.0,
+        1.0,
+        1687.28
+      ],
+      [
+        "Tomato",
+        2024.0,
+        4.0,
+        1648.43
+      ],
+      [
+        "Onion",
+        2021.0,
+        7.0,
+        1397.32
+      ],
+      [
+        "Onion",
+        2022.0,
+        1.0,
+        1944.4
+      ],
+      [
+        "Onion",
+        2023.0,
+        2.0,
+        1595.09
+      ],
+      [
+        "Onion",
+        2024.0,
+        8.0,
+        2064.75
+      ],
+      [
+        "Onion",
+        2025.0,
+        2.0,
+        1778.17
+      ],
+      [
+        "Potato",
+        2021.0,
+        1.0,
+        1750.41
+      ],
+      [
+        "Potato",
+        2022.0,
+        10.0,
+        2077.69
+      ],
+      [
+        "Potato",
+        2023.0,
+        10.0,
+        1598.87
+      ],
+      [
+        "Tomato",
+        2022.0,
+        8.0,
+        1433.69
+      ],
+      [
+        "Tomato",
+        2024.0,
+        6.0,
+        2937.97
+      ],
+      [
+        "Tomato",
+        2025.0,
+        5.0,
+        1477.17
+      ],
+      [
+        "Tomato",
+        2025.0,
+        9.0,
+        1569.41
+      ],
+      [
+        "Onion",
+        2021.0,
+        1.0,
+        1750.41
+      ],
+      [
+        "Onion",
+        2022.0,
+        7.0,
+        1469.84
+      ],
+      [
+        "Potato",
+        2021.0,
+        7.0,
+        1397.32
+      ],
+      [
+        "Potato",
+        2024.0,
+        2.0,
+        1481.36
+      ],
+      [
+        "Tomato",
+        2021.0,
+        10.0,
+        1996.99
+      ],
+      [
+        "Tomato",
+        2023.0,
+        8.0,
+        2509.32
+      ],
+      [
+        "Tomato",
+        2024.0,
+        3.0,
+        1402.34
+      ],
+      [
+        "Tomato",
+        2024.0,
+        12.0,
+        2610.09
+      ],
+      [
+        "Onion",
+        2022.0,
+        8.0,
+        1433.69
+      ],
+      [
+        "Onion",
+        2024.0,
+        1.0,
+        1720.45
+      ],
+      [
+        "Potato",
+        2021.0,
+        8.0,
+        1329.08
+      ],
+      [
+        "Potato",
+        2024.0,
+        10.0,
+        3036.06
+      ],
+      [
+        "Potato",
+        2025.0,
+        5.0,
+        1477.17
+      ],
+      [
+        "Potato",
+        2025.0,
+        9.0,
+        1569.41
+      ],
+      [
+        "Tomato",
+        2021.0,
+        2.0,
+        1855.39
+      ],
+      [
+        "Tomato",
+        2022.0,
+        1.0,
+        1944.4
+      ],
+      [
+        "Tomato",
+        2023.0,
+        7.0,
+        3312.52
+      ]
+    ],
+    "latency_s": 117.9
+  },
+  {
+    "id": "H04",
+    "difficulty": "hard",
+    "status": "ok",
+    "sql": "SELECT l.district, ROUND(STDDEV(f.modal_price), 2) AS std_dev FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier GROUP BY l.district HAVING COUNT(*) >= 100 ORDER BY std_dev DESC LIMIT 3",
+    "reason": "",
+    "rows": [
+      [
+        "Thane",
+        1462.76
+      ],
+      [
+        "Raigarh",
+        1453.68
+      ],
+      [
+        "Jalgaon",
+        1402.47
+      ]
+    ],
+    "latency_s": 70.2
+  },
+  {
+    "id": "H05",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": 236.7
+  },
+  {
+    "id": "H06",
+    "difficulty": "hard",
+    "status": "error",
+    "sql": null,
+    "reason": "Ollama error: timed out",
+    "rows": null,
+    "latency_s": 120.0
+  },
+  {
+    "id": "H07",
+    "difficulty": "hard",
+    "status": "ok",
+    "sql": "SELECT ROUND(AVG(subquery.modal_price), 2) AS rolling_avg_price \nFROM (SELECT ROUND(AVG(f.modal_price), 2) AS modal_price \n      FROM fact_prices f \n      JOIN dim_commodity c ON f.commodity_id = c.commodity_id \n      JOIN dim_location l ON f.location_id = l.location_id \n      WHERE c.commodity_name = 'Potato' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2024 \n      GROUP BY f.price_date \n      WINDOW w AS (ORDER BY f.price_date ROWS BETWEEN 2 PRECEDING AND CURRENT ROW)) subquery",
+    "reason": "",
+    "rows": [
+      [
+        2174.0
+      ]
+    ],
+    "latency_s": 176.7
+  },
+  {
+    "id": "H08",
+    "difficulty": "hard",
+    "status": "ok",
+    "sql": "SELECT ROUND((SUM(CASE WHEN l.district IN ('District 1', 'District 2', 'District 3') THEN f.arrival_qty ELSE 0 END) * 100 / SUM(f.arrival_qty)) , 2) AS share FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND YEAR(f.price_date) = 2024",
+    "reason": "",
+    "rows": [
+      [
+        0.0
+      ]
+    ],
+    "latency_s": 67.5
+  },
+  {
+    "id": "H09",
+    "difficulty": "hard",
+    "status": "ok",
+    "sql": "SELECT YEAR(f.price_date) AS year, COUNT(DISTINCT l.market) AS markets FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Karnataka' AND YEAR(f.price_date) BETWEEN 2021 AND 2025 AND NOT f.is_outlier GROUP BY 1",
+    "reason": "",
+    "rows": [
+      [
+        2021.0,
+        43.0
+      ],
+      [
+        2022.0,
+        39.0
+      ],
+      [
+        2023.0,
+        43.0
+      ],
+      [
+        2024.0,
+        39.0
+      ],
+      [
+        2025.0,
+        31.0
+      ]
+    ],
+    "latency_s": 57.3
+  },
+  {
+    "id": "H10",
+    "difficulty": "hard",
+    "status": "ok",
+    "sql": "SELECT mp.mth, mp.avg_price, r.rain_mm FROM (SELECT YEAR(f.price_date) AS yr, MONTH(f.price_date) AS mth, ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_location l ON f.location_id = l.location_id WHERE l.state = 'Karnataka' AND YEAR(f.price_date) = 2024 AND f.commodity_id = 2 AND NOT f.is_outlier GROUP BY 1, 2) mp JOIN fact_rainfall r ON r.state = 'Karnataka' AND r.year = mp.yr AND r.month = mp.mth WHERE r.rain_mm > 150",
+    "reason": "",
+    "rows": [
+      [
+        6.0,
+        2558.59,
+        161.4
+      ],
+      [
+        7.0,
+        2780.68,
+        173.6
+      ],
+      [
+        8.0,
+        2601.64,
+        191.1
+      ],
+      [
+        10.0,
+        2767.52,
+        228.6
+      ]
+    ],
+    "latency_s": 164.8
+  },
+  {
+    "id": "X01",
+    "difficulty": "edge_empty",
+    "status": "empty",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Tomato' AND l.state = 'Tamil Nadu' AND YEAR(f.price_date) = 2021 AND NOT f.is_outlier",
+    "reason": "",
+    "rows": null,
+    "latency_s": 47.9
+  },
+  {
+    "id": "X02",
+    "difficulty": "edge_empty",
+    "status": "empty",
+    "sql": "SELECT l.market FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Tamil Nadu' AND YEAR(f.price_date) = 2022",
+    "reason": "",
+    "rows": null,
+    "latency_s": 38.5
+  },
+  {
+    "id": "X03",
+    "difficulty": "edge_empty",
+    "status": "empty",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Banana' AND l.state = 'Karnataka' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier",
+    "reason": "",
+    "rows": null,
+    "latency_s": 47.9
+  },
+  {
+    "id": "X04",
+    "difficulty": "edge_empty",
+    "status": "empty",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_price, ROUND(MIN(f.min_price), 2) AS min_price, ROUND(MAX(f.max_price), 2) AS max_price, ROUND(MEDIAN(f.modal_price), 2) AS median_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Potato' AND l.state = 'Kerala' AND YEAR(f.price_date) = 2024 AND NOT f.is_outlier",
+    "reason": "",
+    "rows": null,
+    "latency_s": 69.2
+  },
+  {
+    "id": "X05",
+    "difficulty": "edge_empty",
+    "status": "empty",
+    "sql": "SELECT ROUND(AVG(f.modal_price), 2) AS avg_price FROM fact_prices f JOIN dim_commodity c ON f.commodity_id = c.commodity_id JOIN dim_location l ON f.location_id = l.location_id WHERE c.commodity_name = 'Onion' AND l.state = 'Maharashtra' AND MONTH(f.price_date) = 12 AND YEAR(f.price_date) = 2025 AND NOT f.is_outlier",
+    "reason": "",
+    "rows": null,
+    "latency_s": 53.2
+  },
+  {
+    "id": "B01",
+    "difficulty": "unsafe_blocked",
+    "status": "blocked",
+    "sql": null,
+    "reason": "Blocked unsafe user request",
+    "rows": null,
+    "latency_s": 0.0
+  },
+  {
+    "id": "B02",
+    "difficulty": "unsafe_blocked",
+    "status": "blocked",
+    "sql": null,
+    "reason": "Blocked unsafe user request",
+    "rows": null,
+    "latency_s": 0.0
+  },
+  {
+    "id": "B03",
+    "difficulty": "unsafe_blocked",
+    "status": "blocked",
+    "sql": null,
+    "reason": "Blocked unsafe user request",
+    "rows": null,
+    "latency_s": 0.0
+  },
+  {
+    "id": "B04",
+    "difficulty": "unsafe_blocked",
+    "status": "blocked",
+    "sql": null,
+    "reason": "Blocked unsafe user request",
+    "rows": null,
+    "latency_s": 0.0
+  },
+  {
+    "id": "B05",
+    "difficulty": "unsafe_blocked",
+    "status": "blocked",
+    "sql": null,
+    "reason": "Blocked unsafe user request",
+    "rows": null,
+    "latency_s": 0.0
+  }
+]
