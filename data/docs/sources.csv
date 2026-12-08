@@ -1,23 +1,23 @@
-doc_id,filename,scheme,status,pages,chars_per_page,url,date,version,supersedes
-aadhaar_seeding_of_database_of_beneficiaries,aadhaar_seeding_of_database_of_beneficiaries.pdf,Other,skipped_scan,3,0,,,,
-additional_faq_in_respective_of_the_pm2,additional_faq_in_respective_of_the_pm2.pdf,PM-KISAN,ingested,1,683,https://pmkisan.gov.in/,2019-02-13,additional_faq_2019,
-amendment_to_og_converted,amendment_to_og_converted.pdf,PM-KISAN,ingested,1,2020,https://pmkisan.gov.in/,2019-03-11,amendment_para_8_1,pm_kisan_operational_guidelines
-faqpmkisan_pdf,faqpmkisan_pdf.pdf,PM-KISAN,ingested,8,1508,https://pmkisan.gov.in/,2019-01-01,initial_faq,
-ftg,ftg.pdf,Other,skipped_scan,5,0,,,,
-msp_kharif_2025_26,msp_kharif_2025_26.pdf,MSP,ingested,12,687,https://pib.gov.in/PressReleasePage.aspx?PRID=2131983,2025-05-28,kharif_2025_26,
-msp_kharif_2026_27,msp_kharif_2026_27.pdf,MSP,ingested,12,665,https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2260618,2026-05-13,kharif_2026_27,kharif_2025_26
-operational_guidelines_of_financing_facility_,operational_guidelines_of_financing_facility_.pdf,AIF,ingested,17,1210,https://agriinfra.dac.gov.in/,2020-07-01,operational_guidelines,
-pm_kisan_operational_guidelines,pm_kisan_operational_guidelines.pdf,PM-KISAN,ingested,10,2196,https://pmkisan.gov.in/,2019-02-01,initial_guidelines,
-pm_kisan_refund_mechanism,pm_kisan_refund_mechanism.pdf,Other,skipped_scan,2,0,,,,
-pmfby_operational_guidelines,pmfby_operational_guidelines.pdf,PMFBY,ingested,66,1956,https://pmfby.gov.in/,2016-02-18,original_guidelines,
-pmfby_revised_guidelines,pmfby_revised_guidelines.pdf,PMFBY,ingested,99,2708,https://pmfby.gov.in/,2020-02-01,revised_guidelines,pmfby_operational_guidelines
-pmkisan_reimbursementofexpenses,pmkisan_reimbursementofexpenses.pdf,Other,skipped_scan,1,0,,,,
-pmkisansamannidhi_pdf,pmkisansamannidhi_pdf.pdf,PM-KISAN,ingested,3,1516,https://pmkisan.gov.in/,2019-02-01,scheme_overview,
-rbi_kcc_master_directions_2026,rbi_kcc_master_directions_2026.pdf,KCC,ingested,9,2561,https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13522,2026-06-19,2026_master_direction,2012_kcc_circular
-revisedfaq,revisedfaq.pdf,PM-KISAN,ingested,9,2122,https://pmkisan.gov.in/,2019-09-01,revised_faq,faqpmkisan_pdf
-revisedpm_kisanoperationalguidelines_english,revisedpm_kisanoperationalguidelines_english.pdf,PM-KISAN,ingested,12,2345,https://pmkisan.gov.in/,2019-09-01,revised_guidelines,pm_kisan_operational_guidelines
-settingupofgrievancemechanismbystates,settingupofgrievancemechanismbystates.pdf,Other,skipped_scan,2,0,,,,
-shc_faq_english,shc_faq_english.pdf,Soil Health Card,ingested,2,2978,https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf,2024-01-01,official_faq,
-shc_pib_2025,shc_pib_2025.pdf,Soil Health Card,ingested,9,1445,https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025816613501.pdf,2025-08-16,2025_pib_factsheet,
-smam_guidelines,smam_guidelines.pdf,Other,skipped_scan,68,0,,,,
-transfer_of_benefits_npci_18_feb_1_pdf,transfer_of_benefits_npci_18_feb_1_pdf.pdf,Other,skipped_scan,2,0,,,,
+doc_id,filename,scheme,status,pages,chars_per_page,url,date,version,supersedes,valid_for,md5
+aadhaar_seeding_of_database_of_beneficiaries,aadhaar_seeding_of_database_of_beneficiaries.pdf,Other,skipped_scan,3,0,,,,,,89aa65b374d00ed3e6ca71a8097d0f34
+additional_faq_in_respective_of_the_pm2,additional_faq_in_respective_of_the_pm2.pdf,PM-KISAN,ingested,1,683,https://pmkisan.gov.in/,2019-02-13,additional_faq_2019,,,78f17095fe917a5af12efe9d3d8c7379
+amendment_to_og_converted,amendment_to_og_converted.pdf,PM-KISAN,ingested,1,2020,https://pmkisan.gov.in/,2019-03-11,amendment_para_8_1,pm_kisan_operational_guidelines,,96ebdcefadfb566f10641f01b6205802
+faqpmkisan_pdf,faqpmkisan_pdf.pdf,PM-KISAN,ingested,8,1508,https://pmkisan.gov.in/,2019-01-01,initial_faq,,,36e86819a8abe8eaa72df877996d107e
+ftg,ftg.pdf,Other,skipped_scan,5,0,,,,,,88652b17c45e3d03d95d0824d0f24a0a
+msp_kharif_2025_26,msp_kharif_2025_26.pdf,MSP,ingested,12,687,https://pib.gov.in/PressReleasePage.aspx?PRID=2131983,2025-05-28,kharif_2025_26,,MS 2025-26,34e4ea04c78e3822679a6483990f5f50
+msp_kharif_2026_27,msp_kharif_2026_27.pdf,MSP,ingested,12,665,https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2260618,2026-05-13,kharif_2026_27,,MS 2026-27,c54aa392e219b346fb2573d5bbb997a4
+operational_guidelines_of_financing_facility_,operational_guidelines_of_financing_facility_.pdf,AIF,ingested,17,1210,https://agriinfra.dac.gov.in/,2020-07-01,operational_guidelines,,,2f950c6dba3a17725ae7404cd39c2cd4
+pm_kisan_operational_guidelines,pm_kisan_operational_guidelines.pdf,PM-KISAN,ingested,10,2196,https://pmkisan.gov.in/,2019-02-01,initial_guidelines,,,c6783085359e86531312af070f06b955
+pm_kisan_refund_mechanism,pm_kisan_refund_mechanism.pdf,Other,skipped_scan,2,0,,,,,,087e96db4467597fe453def3ebd5942e
+pmfby_operational_guidelines,pmfby_operational_guidelines.pdf,PMFBY,ingested,66,1956,https://pmfby.gov.in/,2016-02-18,original_guidelines,,,aa4603bcbd7a8c3d3037da8e622621b9
+pmfby_revised_guidelines,pmfby_revised_guidelines.pdf,PMFBY,ingested,99,2708,https://pmfby.gov.in/,2020-02-01,revised_guidelines,pmfby_operational_guidelines,,03ddab5f2749cf7332109cd9542cb533
+pmkisan_reimbursementofexpenses,pmkisan_reimbursementofexpenses.pdf,Other,skipped_scan,1,0,,,,,,f1e2bc5d43822c0e9dd245d0764c7334
+pmkisansamannidhi_pdf,pmkisansamannidhi_pdf.pdf,PM-KISAN,ingested,3,1516,https://pmkisan.gov.in/,2019-02-01,scheme_overview,,,61314d0256788d2989934f3423e1fd1c
+rbi_kcc_master_directions_2026,rbi_kcc_master_directions_2026.pdf,KCC,ingested,9,2561,https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13522,2026-06-19,2026_master_direction,2012_kcc_circular,"Loans sanctioned from Jan 1, 2027",d026dc90d7c5d7c0d5d4ebbcb3afe7c4
+revisedfaq,revisedfaq.pdf,PM-KISAN,ingested,9,2122,https://pmkisan.gov.in/,2019-09-01,revised_faq,faqpmkisan_pdf,,cd7cb89e6f004b06025414726e4d1a55
+revisedpm_kisanoperationalguidelines_english,revisedpm_kisanoperationalguidelines_english.pdf,PM-KISAN,ingested,12,2345,https://pmkisan.gov.in/,2019-09-01,revised_guidelines,pm_kisan_operational_guidelines,,de252e21c63963e75ed1aaea6826c542
+settingupofgrievancemechanismbystates,settingupofgrievancemechanismbystates.pdf,Other,skipped_scan,2,0,,,,,,9565b1565fc54b540eeca9d0990bd148
+shc_faq_english,shc_faq_english.pdf,Soil Health Card,ingested,2,2978,https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf,2024-01-01,official_faq,,,1ad7d6c7c5fd47e84bf6ea6537c65525
+shc_pib_2025,shc_pib_2025.pdf,Soil Health Card,ingested,9,1445,https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025816613501.pdf,2025-08-16,2025_pib_factsheet,,,c2851355c8662ae5df496112362d44d4
+smam_guidelines,smam_guidelines.pdf,Other,skipped_scan,68,0,,,,,,7e4d89df5f337a76ece03f72a64d8b17
+transfer_of_benefits_npci_18_feb_1_pdf,transfer_of_benefits_npci_18_feb_1_pdf.pdf,Other,skipped_scan,2,0,,,,,,fe4a359ceb7e56d4c943a25202491d08

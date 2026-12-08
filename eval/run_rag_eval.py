@@ -3,7 +3,8 @@ from src.rag.retrieve import Retriever
 from src.rag.answer import answer_with_rag
 
 def norm(s):
-    return re.sub(r"[,\s]+", " ", s.lower()).strip()
+    s = re.sub(r"(?<=\d),(?=\d)", "", s.lower())
+    return re.sub(r"\s+", " ", s).strip()
 
 if __name__ == "__main__":
     split = "heldout" if "--final" in sys.argv else "dev"
