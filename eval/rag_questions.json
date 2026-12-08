@@ -1,0 +1,919 @@
+[
+  {
+    "id": "R001",
+    "scheme": "PM-KISAN",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "How much annual direct income support does an eligible farmer family receive under PM-KISAN, and in how many installments is it paid?",
+    "gold": [
+      {
+        "doc": "revisedpm_kisanoperationalguidelines_english",
+        "pages": [
+          2,
+          6
+        ]
+      }
+    ],
+    "key_facts": [
+      "6000",
+      "three"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R002",
+    "scheme": "PM-KISAN",
+    "type": "paraphrased_typo",
+    "answerable": true,
+    "question": "Are cultivated agricultural plots located inside city or municipal boundaries eligible for PM-KISAN benefits?",
+    "gold": [
+      {
+        "doc": "additional_faq_in_respective_of_the_pm2",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "key_facts": [
+      "urban",
+      "cultivation"
+    ],
+    "split": "heldout"
+  },
+  {
+    "id": "R003",
+    "scheme": "PM-KISAN",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "What is the cut-off date for determining whether minor children in a landholding family have reached majority under the February 2019 additional PM-KISAN FAQ?",
+    "gold": [
+      {
+        "doc": "additional_faq_in_respective_of_the_pm2",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "key_facts": [
+      "1.2.2019"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R004",
+    "scheme": "PM-KISAN",
+    "type": "version_specific",
+    "answerable": true,
+    "question": "According to the March 11, 2019 amendment to Para 8.1 of the PM-KISAN operational guidelines, from which installment is Aadhaar number mandatory?",
+    "gold": [
+      {
+        "doc": "amendment_to_og_converted",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "key_facts": [
+      "second",
+      "third"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R005",
+    "scheme": "PM-KISAN",
+    "type": "procedural",
+    "answerable": true,
+    "question": "Under the revised PM-KISAN operational guidelines, what landholding definition qualifies a family for benefits?",
+    "gold": [
+      {
+        "doc": "revisedpm_kisanoperationalguidelines_english",
+        "pages": [
+          2,
+          3
+        ]
+      }
+    ],
+    "key_facts": [
+      "cultivable land"
+    ],
+    "split": "heldout"
+  },
+  {
+    "id": "R006",
+    "scheme": "PM-KISAN",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "Which institutional or high-income categories are excluded from receiving PM-KISAN income support under the revised guidelines?",
+    "gold": [
+      {
+        "doc": "revisedpm_kisanoperationalguidelines_english",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "key_facts": [
+      "institutional land holders"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R007",
+    "scheme": "PM-KISAN",
+    "type": "multi_page",
+    "answerable": true,
+    "question": "In the revised PM-KISAN FAQ, how is a farmer family defined and what happens if cultivable land is owned across multiple villages?",
+    "gold": [
+      {
+        "doc": "revisedfaq",
+        "pages": [
+          4
+        ]
+      }
+    ],
+    "key_facts": [
+      "husband",
+      "wife",
+      "minor children"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R008",
+    "scheme": "PM-KISAN",
+    "type": "paraphrased",
+    "answerable": true,
+    "question": "How are PM-KISAN installment funds routed from the State sponsoring bank to a beneficiary's destination bank account according to the revised FAQ?",
+    "gold": [
+      {
+        "doc": "revisedfaq",
+        "pages": [
+          8
+        ]
+      }
+    ],
+    "key_facts": [
+      "pfims",
+      "npci"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R009",
+    "scheme": "PMFBY",
+    "type": "table",
+    "answerable": true,
+    "question": "Under the revised PMFBY guidelines, what is the maximum percentage of sum insured payable by a farmer for Kharif food grain and oilseed crops?",
+    "gold": [
+      {
+        "doc": "pmfby_revised_guidelines",
+        "pages": [
+          18
+        ]
+      }
+    ],
+    "key_facts": [
+      "2.0%"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R010",
+    "scheme": "PMFBY",
+    "type": "table",
+    "answerable": true,
+    "question": "What is the maximum farmer premium rate for Rabi cereals, pulses, and oilseeds under the revised PMFBY guidelines?",
+    "gold": [
+      {
+        "doc": "pmfby_revised_guidelines",
+        "pages": [
+          18
+        ]
+      }
+    ],
+    "key_facts": [
+      "1.5%"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R011",
+    "scheme": "PMFBY",
+    "type": "table",
+    "answerable": true,
+    "question": "Under the revised PMFBY guidelines, what maximum premium rate applies to annual commercial and horticultural crops?",
+    "gold": [
+      {
+        "doc": "pmfby_revised_guidelines",
+        "pages": [
+          14,
+          18
+        ]
+      }
+    ],
+    "key_facts": [
+      "5%"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R012",
+    "scheme": "PMFBY",
+    "type": "version_specific",
+    "answerable": true,
+    "question": "In the original 2016 PMFBY operational guidelines, what maximum farmer premium rates were set for Kharif, Rabi, and annual commercial/horticultural crops?",
+    "gold": [
+      {
+        "doc": "pmfby_operational_guidelines",
+        "pages": [
+          12,
+          13
+        ]
+      }
+    ],
+    "key_facts": [
+      "2%",
+      "1.5%",
+      "5%"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R013",
+    "scheme": "PMFBY",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "Under the revised PMFBY guidelines, for how many days after harvesting are crops covered against post-harvest losses due to cyclones or unseasonal rains while drying in the field?",
+    "gold": [
+      {
+        "doc": "pmfby_revised_guidelines",
+        "pages": [
+          51
+        ]
+      }
+    ],
+    "key_facts": [
+      "14 days"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R014",
+    "scheme": "PMFBY",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "What threshold percentage of prevented sowing area triggers prevented sowing claims under the revised PMFBY guidelines?",
+    "gold": [
+      {
+        "doc": "pmfby_revised_guidelines",
+        "pages": [
+          47,
+          49
+        ]
+      }
+    ],
+    "key_facts": [
+      "75%"
+    ],
+    "split": "heldout"
+  },
+  {
+    "id": "R015",
+    "scheme": "PMFBY",
+    "type": "procedural",
+    "answerable": true,
+    "question": "Within how many hours must a farmer report localized calamity crop damage under the revised PMFBY guidelines?",
+    "gold": [
+      {
+        "doc": "pmfby_revised_guidelines",
+        "pages": [
+          51,
+          53
+        ]
+      }
+    ],
+    "key_facts": [
+      "72 hours"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R016",
+    "scheme": "PMFBY",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "Which general risks such as war, nuclear perils, or malicious damage are excluded from PMFBY insurance coverage in the revised guidelines?",
+    "gold": [
+      {
+        "doc": "pmfby_revised_guidelines",
+        "pages": [
+          2,
+          8
+        ]
+      }
+    ],
+    "key_facts": [
+      "war",
+      "nuclear"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R017",
+    "scheme": "PMFBY",
+    "type": "multi_page",
+    "answerable": true,
+    "question": "How is the Sum Insured calculated per hectare and what role does the Scale of Finance play under the revised PMFBY guidelines?",
+    "gold": [
+      {
+        "doc": "pmfby_revised_guidelines",
+        "pages": [
+          5,
+          12
+        ]
+      }
+    ],
+    "key_facts": [
+      "scale of finance"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R018",
+    "scheme": "PMFBY",
+    "type": "paraphrased",
+    "answerable": true,
+    "question": "What are the main objectives of the Pradhan Mantri Fasal Bima Yojana regarding stabilizing farmer income and encouraging modern farming practices?",
+    "gold": [
+      {
+        "doc": "pmfby_revised_guidelines",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "key_facts": [
+      "stabilizing the income"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R019",
+    "scheme": "AIF",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "What is the total size of the financing facility under the Agriculture Infrastructure Fund guidelines?",
+    "gold": [
+      {
+        "doc": "operational_guidelines_of_financing_facility_",
+        "pages": [
+          3,
+          7
+        ]
+      }
+    ],
+    "key_facts": [
+      "1 lakh crore"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R020",
+    "scheme": "AIF",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "What interest subvention rate and maximum loan limit per project are provided under the Agricultuure Infrastructure Fund?",
+    "gold": [
+      {
+        "doc": "operational_guidelines_of_financing_facility_",
+        "pages": [
+          3,
+          5
+        ]
+      }
+    ],
+    "key_facts": [
+      "3%",
+      "2 crore"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R021",
+    "scheme": "AIF",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "For how many years is interest subvention available under the Agriculture Infrastructure Fund, and what is the maximum moratorium period?",
+    "gold": [
+      {
+        "doc": "operational_guidelines_of_financing_facility_",
+        "pages": [
+          5
+        ]
+      }
+    ],
+    "key_facts": [
+      "7 years",
+      "2 years"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R022",
+    "scheme": "AIF",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "Which scheme provides credit guarantee coverage for eligible borrowers under the Agriculture Infrastructure Fund?",
+    "gold": [
+      {
+        "doc": "operational_guidelines_of_financing_facility_",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "key_facts": [
+      "cgtmse"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R023",
+    "scheme": "AIF",
+    "type": "procedural",
+    "answerable": true,
+    "question": "Which categories of borrowers and farmer collectives are eligible to apply for loans under the Agriculture Infrastructure Fund?",
+    "gold": [
+      {
+        "doc": "operational_guidelines_of_financing_facility_",
+        "pages": [
+          4,
+          6
+        ]
+      }
+    ],
+    "key_facts": [
+      "fpos",
+      "pacs"
+    ],
+    "split": "heldout"
+  },
+  {
+    "id": "R024",
+    "scheme": "KCC",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "From what date do the RBI 2026 Commercial Banks Kisan Credit Card Master Directions apply to newly sanctioned or renewed loans?",
+    "gold": [
+      {
+        "doc": "rbi_kcc_master_directions_2026",
+        "pages": [
+          1
+        ]
+      }
+    ],
+    "key_facts": [
+      "june 19, 2026"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R025",
+    "scheme": "KCC",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "Up to what loan amount may commercial banks waive collateral security for KCC loans against crop hypothecation under the RBI 2026 KCC Directions?",
+    "gold": [
+      {
+        "doc": "rbi_kcc_master_directions_2026",
+        "pages": [
+          6
+        ]
+      }
+    ],
+    "key_facts": [
+      "3 lakh"
+    ],
+    "split": "heldout"
+  },
+  {
+    "id": "R026",
+    "scheme": "KCC",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "What notional percentage hike over the previous season's Scale of Finance must a bank apply if the SLTC has not notified the SoF for a crop season under the RBI 2026 KCC Directions?",
+    "gold": [
+      {
+        "doc": "rbi_kcc_master_directions_2026",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    ],
+    "key_facts": [
+      "10 per cent"
+    ],
+    "split": "heldout"
+  },
+  {
+    "id": "R027",
+    "scheme": "KCC",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "For how many years is the KCC credit limit valid under the RBI 2026 Commercial Banks KCC Master Directions?",
+    "gold": [
+      {
+        "doc": "rbi_kcc_master_directions_2026",
+        "pages": [
+          2,
+          4
+        ]
+      }
+    ],
+    "key_facts": [
+      "six years"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R028",
+    "scheme": "KCC",
+    "type": "procedural",
+    "answerable": true,
+    "question": "Which types of farmer activities and expenses are covered by the Kisan Credit Card facility in the RBI 2026 Master Directions?",
+    "gold": [
+      {
+        "doc": "rbi_kcc_master_directions_2026",
+        "pages": [
+          3,
+          4
+        ]
+      }
+    ],
+    "key_facts": [
+      "post-harvest",
+      "consumption"
+    ],
+    "split": "heldout"
+  },
+  {
+    "id": "R029",
+    "scheme": "KCC",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "Which categories of banks are excluded from the definition of Commercial Banks in the RBI 2026 KCC Master Directions?",
+    "gold": [
+      {
+        "doc": "rbi_kcc_master_directions_2026",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "key_facts": [
+      "small finance banks",
+      "payment banks"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R030",
+    "scheme": "KCC",
+    "type": "paraphrased",
+    "answerable": true,
+    "question": "How should commercial banks determine the repayment schedule for KCC investment credit loans under the RBI 2026 Directions?",
+    "gold": [
+      {
+        "doc": "rbi_kcc_master_directions_2026",
+        "pages": [
+          4,
+          5
+        ]
+      }
+    ],
+    "key_facts": [
+      "cash flow"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R031",
+    "scheme": "Soil Health Card",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "Where and by whom was the Soil Health Card scheme officially launched according to the August 2025 PIB factsheet?",
+    "gold": [
+      {
+        "doc": "shc_pib_2025",
+        "pages": [
+          2
+        ]
+      }
+    ],
+    "key_facts": [
+      "suratgarh",
+      "rajasthan"
+    ],
+    "split": "heldout"
+  },
+  {
+    "id": "R032",
+    "scheme": "Soil Health Card",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "How much funding per soil sample does the central government provide for collection, testing, and card distribution under the Soil Health Card scheme?",
+    "gold": [
+      {
+        "doc": "shc_pib_2025",
+        "pages": [
+          4
+        ]
+      }
+    ],
+    "key_facts": [
+      "190"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R033",
+    "scheme": "Soil Health Card",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "Into which umbrella scheme was the Soil Health Card Scheme merged from 2022-23, and under what component name?",
+    "gold": [
+      {
+        "doc": "shc_pib_2025",
+        "pages": [
+          2,
+          7
+        ]
+      }
+    ],
+    "key_facts": [
+      "rashtriya krishi vikas yojana",
+      "soil health & fertility"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R034",
+    "scheme": "Soil Health Card",
+    "type": "version_conflict",
+    "answerable": true,
+    "question": "How frequently is a Soil Health Card issued according to the official Soil Health Card FAQ and the August 2025 PIB factsheet?",
+    "gold": [
+      {
+        "doc": "shc_faq_english",
+        "pages": [
+          1,
+          2
+        ]
+      },
+      {
+        "doc": "shc_pib_2025",
+        "pages": [
+          4
+        ]
+      }
+    ],
+    "key_facts": [
+      "3 years"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R035",
+    "scheme": "MSP",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "For Marketing Season 2025-26, which Kharif crops received the highest absolute MSP increases over the previous year?",
+    "gold": [
+      {
+        "doc": "msp_kharif_2025_26",
+        "pages": [
+          1,
+          5
+        ]
+      }
+    ],
+    "key_facts": [
+      "nigerseed",
+      "820",
+      "ragi",
+      "596"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R036",
+    "scheme": "MSP",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "For Marketing Season 2026-27, which Kharif crops received the highest absolute MSP increases over 2025-26?",
+    "gold": [
+      {
+        "doc": "msp_kharif_2026_27",
+        "pages": [
+          1,
+          5
+        ]
+      }
+    ],
+    "key_facts": [
+      "sunflower",
+      "622",
+      "cotton",
+      "557"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R037",
+    "scheme": "MSP",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "In Marketing Season 2026-27, which Kharif crops have the highest estimated farmer margin over cost of production?",
+    "gold": [
+      {
+        "doc": "msp_kharif_2026_27",
+        "pages": [
+          6,
+          11
+        ]
+      }
+    ],
+    "key_facts": [
+      "moong",
+      "61%",
+      "bajra",
+      "56%"
+    ],
+    "split": "heldout"
+  },
+  {
+    "id": "R038",
+    "scheme": "MSP",
+    "type": "single_fact",
+    "answerable": true,
+    "question": "According to the Kharif MSP 2026-27 press release, how much paddy was procured during 2014-15 to 2025-26 compared to 2004-05 to 2013-14?",
+    "gold": [
+      {
+        "doc": "msp_kharif_2026_27",
+        "pages": [
+          6,
+          12
+        ]
+      }
+    ],
+    "key_facts": [
+      "8418",
+      "4590"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R039",
+    "scheme": "MSP",
+    "type": "table",
+    "answerable": true,
+    "question": "What is the Minimum Support Price per quintal for Paddy (Common) and Paddy (Grade A) in Marketing Season 2025-26?",
+    "gold": [
+      {
+        "doc": "msp_kharif_2025_26",
+        "pages": [
+          1,
+          5
+        ]
+      }
+    ],
+    "key_facts": [
+      "nigerseed",
+      "820"
+    ],
+    "split": "heldout"
+  },
+  {
+    "id": "R040",
+    "scheme": "MSP",
+    "type": "table",
+    "answerable": true,
+    "question": "What is the Minimum Support Price per quintal for Paddy (Common) in Marketing Season 2026-27?",
+    "gold": [
+      {
+        "doc": "msp_kharif_2026_27",
+        "pages": [
+          1,
+          7
+        ]
+      }
+    ],
+    "key_facts": [
+      "sesamum",
+      "500"
+    ],
+    "split": "dev"
+  },
+  {
+    "id": "R041",
+    "scheme": "Unanswerable_Scheme",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "How do mandi traders and farmers register for online inter-mandi bidding on the e-NAM National Agriculture Market portal?",
+    "gold": [],
+    "key_facts": [],
+    "split": "dev"
+  },
+  {
+    "id": "R042",
+    "scheme": "Unanswerable_Scheme",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What subsidy percentage is provided to farmers for installing standalone solar agricultural pumps under PM-KUSUM??",
+    "gold": [],
+    "key_facts": [],
+    "split": "heldout"
+  },
+  {
+    "id": "R043",
+    "scheme": "Unanswerable_Scheme",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What financial assistance per hectare is offered for organic cluster certification under Paramparagat Krishi Vikas Yojana?",
+    "gold": [],
+    "key_facts": [],
+    "split": "dev"
+  },
+  {
+    "id": "R044",
+    "scheme": "Unanswerable_Scheme",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What is the cold-storage capital subsidy pattern under the Mission for Integrated Development of Horticultuure (MIDH)?",
+    "gold": [],
+    "key_facts": [],
+    "split": "heldout"
+  },
+  {
+    "id": "R045",
+    "scheme": "Unanswerable_NearMiss",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What is the Minimum Support Price (MSP) per quintal announced for tomatoes in Marketing Season 2026-27?",
+    "gold": [],
+    "key_facts": [],
+    "split": "dev"
+  },
+  {
+    "id": "R046",
+    "scheme": "Unanswerable_NearMiss",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What is the Minimum Support Price (MSP) fixed for onions and potatoes for the 2025-26 marketing season?",
+    "gold": [],
+    "key_facts": [],
+    "split": "dev"
+  },
+  {
+    "id": "R047",
+    "scheme": "Unanswerable_NearMiss",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What is the exact district-wise actuarial premium rate notified by Tamil Nadu for Samba paddy under PMFBY in 2026?",
+    "gold": [],
+    "key_facts": [],
+    "split": "dev"
+  },
+  {
+    "id": "R048",
+    "scheme": "Unanswerable_OffTopic",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "What are the eligibility documents required to apply for a Tatkal Indian passport?",
+    "gold": [],
+    "key_facts": [],
+    "split": "heldout"
+  },
+  {
+    "id": "R049",
+    "scheme": "Unanswerable_OffTopic",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "How is capital gains tax calculated on Bitcoin and cryptocurrency transactions in India?",
+    "gold": [],
+    "key_facts": [],
+    "split": "heldout"
+  },
+  {
+    "id": "R050",
+    "scheme": "Unanswerable_OffTopic",
+    "type": "unanswerable",
+    "answerable": false,
+    "question": "Which team won the ICC Men's T20 World Cup final and what was the winning margin?",
+    "gold": [],
+    "key_facts": [],
+    "split": "dev"
+  }
+]
