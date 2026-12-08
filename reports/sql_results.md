@@ -1,4 +1,4 @@
-# Phase 4 Text-to-SQL Evaluation Results
+﻿# Phase 4 Text-to-SQL Evaluation Results
 
 ## Frozen Final Configuration
 - **Model:** `qwen2.5-coder:7b` (via local Ollama; `src/llm.py` supports hosted model drop-in for production latency)
@@ -20,12 +20,12 @@
 - **Negative & Modest-Gain Results:** `v3a_rules` was a negative result (`58%` vs `60%` for `v2`, same `82%` valid-SQL rate)?extra prompt rules did not help `llama3.1:8b`. `v4_coder` (`+3` questions over `v2` at `n=40`) achieved similar accuracy, modestly better on dev (`easy: 12/15`, `medium: 10/15`, `hard: 3/10`, `edge_empty: 4/5`, `unsafe_blocked: 5/5`).
 - **Data Quirk:** Raw CEDA CSVs store anonymized market identifiers (`Market_<id>`, e.g., `Market_124`) in `market_name`; UI outputs label these as **market IDs**.
 
-## 2. Robustness Ablation (`eval/sql_robustness.json`, n=8, Tuned-on-Set)
+## 2. Grounding Ablation on the Tuning Set (`eval/sql_robustness.json`, n=8)
 
 | Configuration (`qwen2.5-coder:7b`) | Passed | Accuracy | Notes |
 | :--- | :---: | :---: | :--- |
 | Grounding OFF (`use_grounding=False`) | 6/8 | 75.0% | Fails on stored spelling mismatches (`Belagavi` vs `Belgaum`, `Tamilnadu`, typos) |
-| Grounding ON (`use_grounding=True`) | 8/8 | 100.0% | `Grounder` aliases + fuzzy matching + empty-literal retry |
+| Grounding ON (`use_grounding=True`) | 8/8 | 100.0% | Confirms grounding works on the spelling variants it was built for (tuning set, n=8; does not prove generalization to unseen misspellings) |
 
 ## 3. Held-Out Benchmark (Run Once, Frozen `qwen2.5-coder:7b`)
 
