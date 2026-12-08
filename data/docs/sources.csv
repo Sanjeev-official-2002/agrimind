@@ -1,19 +1,23 @@
-filename,scheme_title,source_url,status,size_kb,ocr_needed
-pm_kisan_operational_guidelines.pdf,PM-KISAN Operational Guidelines,https://pmkisan.gov.in/Documents/OPERATIONAL%20GUIDELINES.pdf,downloaded,460.9,False
-pmfby_operational_guidelines.pdf,PMFBY Operational Guidelines,https://pmfby.gov.in/pdf/Oprational_Guidelines.pdf,already_exists,1897.9,False
-pmfby_revised_guidelines.pdf,PMFBY Revised Operational Guidelines,https://pmfby.gov.in/pdf/Revised_Operational_Guidelines.pdf,already_exists,1204.5,False
-smam_guidelines.pdf,Sub-Mission on Agricultural Mechanization (SMAM),https://agrimachinery.nic.in/Files/Guidelines/SMAM.pdf,already_exists,23722.3,True
-pmkisansamannidhi_pdf.pdf,PM-KISAN Portal - pmkisansamannidhi_pdf,https://pmkisan.gov.in/Documents/PMKisanSamanNidhi.PDF,downloaded,453.0,False
-revisedfaq.pdf,PM-KISAN Portal - revisedfaq,https://pmkisan.gov.in/Documents/RevisedFAQ.pdf,downloaded,3633.9,False
-faqpmkisan_pdf.pdf,PM-KISAN Portal - faqpmkisan_pdf,https://pmkisan.gov.in/Documents/FAQPMKISAN.PDF,downloaded,158.6,False
-additional_faq_in_respective_of_the_pm2.pdf,PM-KISAN Portal - additional_faq_in_respective_of_the_pm2,https://pmkisan.gov.in/Documents/ADDITIONAL-FAQ-IN-RESPECTIVE-OF-THE-PM2.pdf,downloaded,44.9,False
-revisedpm_kisanoperationalguidelines_english.pdf,PM-KISAN Portal - revisedpm_kisanoperationalguidelines_english,https://pmkisan.gov.in/Documents/RevisedPM-KISANOperationalGuidelines(English).pdf,downloaded,805.3,False
-operational_guidelines_of_financing_facility_.pdf,PM-KISAN Portal - operational_guidelines_of_financing_facility_under_agriculture_infrastructure_fund,https://pmkisan.gov.in/Documents/Operational Guidelines of Financing Facility under Agriculture Infrastructure Fund.pdf,downloaded,402.5,False
-transfer_of_benefits_npci_18_feb_1_pdf.pdf,PM-KISAN Portal - transfer_of_benefits_npci_18_feb_1_pdf,https://pmkisan.gov.in/Documents/Transfer of Benefits NPCI 18 feb (1).PDF,downloaded,4644.7,True
-ftg.pdf,PM-KISAN Portal - ftg,https://pmkisan.gov.in/Documents/FTG.pdf,downloaded,11122.5,True
-pm_kisan_refund_mechanism.pdf,PM-KISAN Portal - pm_kisan_refund_mechanism,https://pmkisan.gov.in/Documents/PM Kisan Refund Mechanism.pdf,downloaded,415.7,True
-aadhaar_seeding_of_database_of_beneficiaries.pdf,PM-KISAN Portal - aadhaar_seeding_of_database_of_beneficiaries,https://pmkisan.gov.in/Documents/Aadhaar seeding of database of beneficiaries.pdf,downloaded,696.1,True
-pmkisan_reimbursementofexpenses.pdf,PM-KISAN Portal - pmkisan_reimbursementofexpenses,https://pmkisan.gov.in/Documents/PMKisan-reimbursementofexpenses.pdf,downloaded,231.4,True
-settingupofgrievancemechanismbystates.pdf,PM-KISAN Portal - settingupofgrievancemechanismbystates,https://pmkisan.gov.in/Documents/SettingupofGrievanceMechanismbyStates.pdf,downloaded,419.4,True
-operational_guidelines.pdf,PM-KISAN Portal - operational_guidelines,https://pmkisan.gov.in/Documents/OPERATIONAL GUIDELINES.pdf,downloaded,460.9,False
-amendment_to_og_converted.pdf,PM-KISAN Portal - amendment_to_og_converted,https://pmkisan.gov.in/Documents/Amendment to OG-converted.pdf,downloaded,356.0,False
+doc_id,filename,scheme,status,pages,chars_per_page,url,date,version,supersedes
+aadhaar_seeding_of_database_of_beneficiaries,aadhaar_seeding_of_database_of_beneficiaries.pdf,Other,skipped_scan,3,0,,,,
+additional_faq_in_respective_of_the_pm2,additional_faq_in_respective_of_the_pm2.pdf,PM-KISAN,ingested,1,683,https://pmkisan.gov.in/,2019-02-13,additional_faq_2019,
+amendment_to_og_converted,amendment_to_og_converted.pdf,PM-KISAN,ingested,1,2020,https://pmkisan.gov.in/,2019-03-11,amendment_para_8_1,pm_kisan_operational_guidelines
+faqpmkisan_pdf,faqpmkisan_pdf.pdf,PM-KISAN,ingested,8,1508,https://pmkisan.gov.in/,2019-01-01,initial_faq,
+ftg,ftg.pdf,Other,skipped_scan,5,0,,,,
+msp_kharif_2025_26,msp_kharif_2025_26.pdf,MSP,ingested,12,687,https://pib.gov.in/PressReleasePage.aspx?PRID=2131983,2025-05-28,kharif_2025_26,
+msp_kharif_2026_27,msp_kharif_2026_27.pdf,MSP,ingested,12,665,https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2260618,2026-05-13,kharif_2026_27,kharif_2025_26
+operational_guidelines_of_financing_facility_,operational_guidelines_of_financing_facility_.pdf,AIF,ingested,17,1210,https://agriinfra.dac.gov.in/,2020-07-01,operational_guidelines,
+pm_kisan_operational_guidelines,pm_kisan_operational_guidelines.pdf,PM-KISAN,ingested,10,2196,https://pmkisan.gov.in/,2019-02-01,initial_guidelines,
+pm_kisan_refund_mechanism,pm_kisan_refund_mechanism.pdf,Other,skipped_scan,2,0,,,,
+pmfby_operational_guidelines,pmfby_operational_guidelines.pdf,PMFBY,ingested,66,1956,https://pmfby.gov.in/,2016-02-18,original_guidelines,
+pmfby_revised_guidelines,pmfby_revised_guidelines.pdf,PMFBY,ingested,99,2708,https://pmfby.gov.in/,2020-02-01,revised_guidelines,pmfby_operational_guidelines
+pmkisan_reimbursementofexpenses,pmkisan_reimbursementofexpenses.pdf,Other,skipped_scan,1,0,,,,
+pmkisansamannidhi_pdf,pmkisansamannidhi_pdf.pdf,PM-KISAN,ingested,3,1516,https://pmkisan.gov.in/,2019-02-01,scheme_overview,
+rbi_kcc_master_directions_2026,rbi_kcc_master_directions_2026.pdf,KCC,ingested,9,2561,https://www.rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13522,2026-06-19,2026_master_direction,2012_kcc_circular
+revisedfaq,revisedfaq.pdf,PM-KISAN,ingested,9,2122,https://pmkisan.gov.in/,2019-09-01,revised_faq,faqpmkisan_pdf
+revisedpm_kisanoperationalguidelines_english,revisedpm_kisanoperationalguidelines_english.pdf,PM-KISAN,ingested,12,2345,https://pmkisan.gov.in/,2019-09-01,revised_guidelines,pm_kisan_operational_guidelines
+settingupofgrievancemechanismbystates,settingupofgrievancemechanismbystates.pdf,Other,skipped_scan,2,0,,,,
+shc_faq_english,shc_faq_english.pdf,Soil Health Card,ingested,2,2978,https://soilhealth.dac.gov.in/files/FAQ_Final_English.pdf,2024-01-01,official_faq,
+shc_pib_2025,shc_pib_2025.pdf,Soil Health Card,ingested,9,1445,https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/aug/doc2025816613501.pdf,2025-08-16,2025_pib_factsheet,
+smam_guidelines,smam_guidelines.pdf,Other,skipped_scan,68,0,,,,
+transfer_of_benefits_npci_18_feb_1_pdf,transfer_of_benefits_npci_18_feb_1_pdf.pdf,Other,skipped_scan,2,0,,,,
