@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriMind — Agricultural Market, Forecast & Policy Assistant</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 2rem; }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    h1 { color: #34d399; margin-bottom: 0.25rem; }
+    p.sub { color: #94a3b8; margin-top: 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+    .chip { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 0.4rem 0.75rem; border-radius: 999px; cursor: pointer; font-size: 0.85rem; }
+    .chip:hover { border-color: #34d399; color: #fff; }
+    .box { display: flex; gap: 0.5rem; margin-top: 1rem; }
+    input { flex: 1; padding: 0.75rem 1rem; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #fff; font-size: 1rem; }
+    button.go { padding: 0.75rem 1.25rem; border-radius: 8px; border: none; background: #10b981; color: #06281e; font-weight: 700; cursor: pointer; }
+    button.go:disabled { opacity: 0.5; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 1.25rem; margin-top: 1.5rem; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; background: #064e3b; color: #6ee7b7; }
+    pre { background: #0f172a; padding: 0.75rem; border-radius: 6px; overflow-x: auto; font-size: 0.85rem; color: #93c5fd; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.88rem; }
+    th, td { border: 1px solid #334155; padding: 0.45rem 0.6rem; text-align: left; }
+    th { background: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>AgriMind</h1>
+    <p class="sub">Unified Indian Agricultural Intelligence: DuckDB Market SQL &bull; Horticulture Forecasting &bull; Grounded Scheme RAG</p>
+    <div class="chips">
+      <button class="chip" onclick="setQ(this.innerText)">Forecast Potato price in Maharashtra for next month</button>
+      <button class="chip" onclick="setQ(this.innerText)">Forecast Tomato price in Tamil Nadu</button>
+      <button class="chip" onclick="setQ(this.innerText)">What is the annual financial benefit under PM-KISAN?</button>
+      <button class="chip" onclick="setQ(this.innerText)">What was the average modal price of Potato in Karnataka in 2023?</button>
+    </div>
+    <div class="box">
+      <input id="q" placeholder="Ask about mandi prices, rainfall, price forecasts, or PM-KISAN / PMFBY / KCC schemes..." />
+      <button class="go" id="btn" onclick="ask()">Ask</button>
+    </div>
+    <div id="out"></div>
+  </div>
+  <script>
+    function setQ(t) { document.getElementById('q').value = t; }
+    async function ask() {
+      const q = document.getElementById('q').value.trim();
+      if (!q) return;
+      const btn = document.getElementById('btn');
+      const out = document.getElementById('out');
+      btn.disabled = true;
+      out.innerHTML = '<div class="card">Running query...</div>';
+      try {
+        const r = await fetch('/ask', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: q}) });
+        const d = await r.json();
+        let extra = '';
+        if (d.sql) extra += '<h4>Generated SQL</h4><pre>' + d.sql + '</pre>';
+        if (d.rows && d.rows.length) {
+          const cols = Object.keys(d.rows[0]);
+          extra += '<table><thead><tr>' + cols.map(c => '<th>' + c + '</th>').join('') + '</tr></thead><tbody>'
+            + d.rows.map(row => '<tr>' + cols.map(c => '<td>' + row[c] + '</td>').join('') + '</tr>').join('') + '</tbody></table>';
+        }
+        if (d.sources && d.sources.length) {
+          extra += '<p><strong>Verified Citations:</strong> ' + d.sources.map(s => '[' + s[0] + ', p.' + s[1] + ']').join(', ') + '</p>';
+        }
+        if (d.details) extra += '<pre>' + JSON.stringify(d.details, null, 2) + '</pre>';
+        out.innerHTML = '<div class="card"><span class="badge">Route: ' + d.route + ' | ' + d.status + ' (' + d.latency_s + 's)</span><p style="font-size:1.05rem;line-height:1.5">' + d.answer + '</p>' + extra + '</div>';
+      } catch (e) {
+        out.innerHTML = '<div class="card">Error: ' + e + '</div>';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+  </script>
+</body>
+</html>
