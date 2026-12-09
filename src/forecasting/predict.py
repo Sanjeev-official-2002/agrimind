@@ -7,7 +7,12 @@ from src.forecasting.models import arima_fn, lgbm_rolling
 DB_PATH = "agri.duckdb"
 SEL_CSV = "reports/final_model_selection.csv"
 TEST_CSV = "reports/forecast_final_test.csv"
+DATA_THROUGH = "Oct 2025"
 INTERVAL_NOTE = "backtest coverage 59-77% vs 80% nominal (empirical quantiles)"
+SELECTION_NOTE = (
+    "Per-series 2024 validation winner; 2025 held-out test showed LightGBM v2 lost to naive on Onion Karnataka "
+    "and naive was selected for Tomato Maharashtra."
+)
 
 
 def _load_monthly_series(db_path: str = DB_PATH) -> dict[tuple[str, str], pd.Series]:
@@ -67,6 +72,7 @@ def forecast_price(commodity: str, state: str, horizon_months: int = 1, db_path:
             "status": "unsupported",
             "commodity": com,
             "state": st,
+            "data_through": DATA_THROUGH,
             "reason": f"No monthly series available for {com} in {st}.",
         }
 
@@ -76,13 +82,13 @@ def forecast_price(commodity: str, state: str, horizon_months: int = 1, db_path:
     target_month = (last_month + pd.DateOffset(months=h)).strftime("%Y-%m")
     last_val = float(s.iloc[-1])
 
-    # Safeguard: < 24 observed months of history (e.g., Tamil Nadu) -> naive fallback with explicit warning
     if obs_months < 24:
         p10, p90 = round(max(0.0, last_val * 0.80), 2), round(last_val * 1.20, 2)
         return {
             "status": "ok",
             "commodity": com,
             "state": st,
+            "data_through": DATA_THROUGH,
             "target_month": target_month,
             "horizon_months": h,
             "model": "naive",
@@ -91,6 +97,7 @@ def forecast_price(commodity: str, state: str, horizon_months: int = 1, db_path:
             "p90": p90,
             "confidence_note": "low confidence: under 2 years of history",
             "interval_note": INTERVAL_NOTE,
+            "model_selection_note": SELECTION_NOTE,
             "_evidence": {"history_months": obs_months, "last_observed_month": last_month.strftime("%Y-%m")},
         }
 
@@ -111,6 +118,7 @@ def forecast_price(commodity: str, state: str, horizon_months: int = 1, db_path:
         "status": "ok",
         "commodity": com,
         "state": st,
+        "data_through": DATA_THROUGH,
         "target_month": target_month,
         "horizon_months": h,
         "model": model_name,
@@ -118,6 +126,7 @@ def forecast_price(commodity: str, state: str, horizon_months: int = 1, db_path:
         "p10": p10,
         "p90": p90,
         "interval_note": INTERVAL_NOTE,
+        "model_selection_note": SELECTION_NOTE,
         "_evidence": {
             "history_months": obs_months,
             "last_observed_month": last_month.strftime("%Y-%m"),

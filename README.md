@@ -1,26 +1,30 @@
-﻿# AgriMind — Unified Indian Agricultural Intelligence System
+# AgriMind — Unified Indian Agricultural Intelligence
 
-AgriMind integrates a curated DuckDB agricultural warehouse, multi-horizon horticulture price forecasting, guarded Text-to-SQL analytics, and citation-grounded government scheme RAG behind a unified query router, FastAPI backend, and single-page web UI.
+End-to-end agricultural intelligence platform combining a **DuckDB star-schema warehouse**, **per-series horticulture price forecasting**, **guarded Text-to-SQL**, **citation-grounded policy RAG**, and a **multi-tool deterministic router** exposed via **FastAPI** and a single-page web UI.
 
-## 1. System Architecture
-- **Data Warehouse (`agri.duckdb`):** Star-schema DuckDB database (`fact_prices`, `fact_rainfall`, `dim_commodity`, `dim_location`) covering Onion, Potato, and Tomato wholesale mandi prices and state rainfall.
-- **Phase 3 — Horticulture Price Forecasting (`src/forecasting/`):** Per-series model selection (`reports/final_model_selection.csv` across ARIMA, pooled LightGBM, and seasonal/naive baselines) with empirical 80% prediction intervals (`p10`/`p90`), coverage warnings (`59–77% vs 80% nominal`), and a `low confidence: under 2 years of history` naive fallback for Tamil Nadu.
-- **Phase 4 — Guarded Text-to-SQL (`src/sql_agent/`):** Read-only DuckDB query generation with schema/location grounding, regex + AST-level DDL/DML blocking, and empty-result retry logic.
-- **Phase 5 — Policy & Scheme RAG (`src/rag/`):** Hybrid retrieval (`c300` chunks: `BAAI/bge-small-en-v1.5` dense + BM25 + `cross-encoder/ms-marco-MiniLM-L-6-v2` reranker, `k=4`, `thresh=0.0`) over 15 SHA-256 verified Indian agricultural scheme PDFs (PM-KISAN, PMFBY, AIF, KCC, Soil Health Card, MSP) with strict `[doc_id, p.X]` citations and abstention on unanswerable queries.
-- **Phase 6 — Unified Router, FastAPI & Web UI (`src/router/`, `src/api/`, `app/`):** Deterministic domain router dispatching queries across `sql`, `forecast`, `rag`, and `out_of_scope` abstention.
+## Frozen Benchmark Summary
+- **Forecasting (`src/forecasting/predict.py`, `data_through: "Oct 2025"`):** Per-series 2024 validation selection (`reports/final_model_selection.csv`) with empirical 80% prediction intervals (`p10`/`p90`), backtest coverage note (`59–77% vs 80% nominal`), and automatic `"low confidence: under 2 years of history"` naive fallback for Tamil Nadu (`22` observed months). Note: on 2025 held-out test, LightGBM v2 lost to naive on Onion Karnataka (`10.2%` vs `7.3%`) and naive was selected for Tomato Maharashtra.
+- **Text-to-SQL (`src/sql_agent/agent.py`):** **75.0%** strict & relaxed execution accuracy on held-out (`n = 20`, `qwen2.5-coder:7b` locally; **78.9%** excluding cold model load), **100% (`8/8`)** location grounding, **100%** blocking of destructive DDL/DML and raw file-read functions (`read_csv_auto`, `GLOB`, `PRAGMA`).
+- **Policy RAG (`src/rag/`, `c300`, `llama3.1:8b`, `thresh=0.0`):** `c300` hybrid retrieval + cross-encoder reranker achieved **90.0% Hit@5** and **0.736 MRR@10** (best on dev). Strict answerable dev accuracy is **66.7% (`20/30`)** (**80.0% (`24/30`)** post-hoc relaxed), false-abstention rate is **6.7% (`2/30`)**, unanswerable abstention is **100% (`10/10`)**, and held-out answerable accuracy is **60.0% (`6/10`, 95% Wilson CI: `31.3%–83.2%`)** (`reports/rag_results.md`).
+- **Unified Multi-Tool Router (`src/router/router.py`, `eval/routing_questions.json`):** Evaluated on 100 stratified questions (`seed = 2026`, `60 dev` / `40 heldout`):
+  - TF-IDF + Logistic Regression 5-fold CV (single-tool dev): **78.4%**
+  - Initial deterministic router (dev, before tuning): **71.7%** (`43/60`)
+  - Tuned multi-tool deterministic router (dev): **100.0%** (`60/60`)
+  - Tuned multi-tool deterministic router (held-out, run once): **97.5%** (`39/40`) (`reports/routing_results.md`)
 
-## 2. Frozen Benchmark Summary
-- **Forecasting (Held-Out Jan–Oct 2025, `n=10`):** ARIMA achieved `4.6%` MAPE on Potato Maharashtra (`41%` lower than naive `7.8%`) and `6.4%` on Potato Karnataka; empirical 80% intervals calibrated via out-of-sample residual quantiles (`reports/phase3_forecasting_summary.md`).
-- **Text-to-SQL (Held-Out `n=20`, `qwen2.5-coder:7b`):** `75.0%` strict & relaxed execution accuracy (`78.9%` excluding initial cold model-load timeout), `100%` (`8/8`) location-grounding robustness, and `100%` (`5/5`) unsafe-SQL blocking (`reports/sql_results.md`).
-- **Policy RAG (`c300`, `thresh=0.0`, `llama3.1:8b`):** `90.0%` Hit@5 and `0.736` MRR@10 on retrieval ablation; `66.7%` strict (`80.0%` incl. valid cross-document citations) on dev (`n=36`) and `60.0%` strict on held-out (`n=14`), with `0%` uncited claims and `10/10` (`100%`) abstention on unanswerable queries (`reports/rag_results.md`).
+## Deployment Security & API Controls (`src/api/main.py`)
+- **Input Validation:** Rejects empty/whitespace strings and enforces a **500-character** maximum question length (`HTTP 422`).
+- **Rate Limiting:** Per-IP sliding-window limiter (**30 requests / 60s**, `HTTP 429`).
+- **CORS & Error Sanitization:** Restricted to local frontend origins; unhandled exceptions return a generic `HTTP 500` message without stack traces or internal table names.
+- **Prompt-Injection & SQL Defense:** Refuses instruction-override prompts (`status="refused"`) and blocks mutating SQL or file-read functions (`status="blocked"`).
+- **Secrets Hygiene:** Verified zero API keys in repository files or git history; all external keys load via environment variables only.
 
-## 3. Quickstart
+## Quickstart
 ```powershell
-# 1. Run automated integration & safety tests
-.\.venv\Scripts\python.exe -m pytest -v
+cd C:\Users\sanju\agrimind
+$env:HF_HUB_OFFLINE = "1"
+./.venv/Scripts/python.exe -m pytest -v
+./.venv/Scripts/python.exe -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+```
 
-# 2. Ensure local Ollama is running for SQL & RAG LLM generation
-ollama serve
-
-# 3. Launch FastAPI server + interactive Web UI at http://127.0.0.1:8000
-.\.venv\Scripts\python.exe -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
+Open `[http://127.0.0.1:8000](http://127.0.0.1:8000)` in your browser.

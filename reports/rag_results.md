@@ -1,19 +1,29 @@
-# Phase 5: Policy & Scheme RAG Evaluation Report
+# Phase 5 — Policy RAG Evaluation & Error Analysis (`c300`, `llama3.1:8b`, `thresh=0.0`)
 
-## 1. Corpus & Experimental Setup
-- **Corpus:** 15 verified English Indian agricultural scheme PDFs (PM-KISAN, PMFBY, AIF, KCC, Soil Health Card, MSP for MS 2025-26 & MS 2026-27), SHA-256 frozen in \data/docs/sources.csv\.
-- **Dataset:** 50 human-verified QA items (\eval/rag_questions.json\), split deterministically (\seed=2026\) into **36 dev** (30 answerable, 6 unanswerable) and **14 held-out** (10 answerable, 4 unanswerable).
-- **Selected Pipeline:** \c300\ hybrid retrieval (FAISS \BAAI/bge-small-en-v1.5\ + BM25 + \cross-encoder/ms-marco-MiniLM-L-6-v2\ reranker, \k=4\), calibrated abstention threshold \	hresh=0.0\, and local \llama3.1:8b\ (um_ctx=4096\, um_predict=160\).
-- **Retrieval Benchmark (Dev):** \c300\ hybrid rerank achieved **90.0% Hit@5** and **0.736 MRR@10** (outperforming \c150\ at 77.0% Hit@5).
+## 1. Headline End-to-End Metrics & Uncertainty Intervals
+- **Strict Dev Accuracy (Headline):** **20 / 30 (66.7%)** on answerable dev questions (`exact facts + exact gold document & page citation`).
+- **Relaxed Post-Hoc Dev Accuracy:** **24 / 30 (80.0%)** *(labeled post-hoc; counts 4 cases where facts were verified accurate against another valid corpus document such as an official FAQ rather than the primary operational guideline)*.
+- **False-Abstention Rate (Answerable Dev):** **2 / 30 (6.7%)** (`R029`, `R040` abstained despite being answerable).
+- **Answered with Wrong Facts (Answerable Dev):** **4 / 28 (14.3% of answered; 13.3% of all 30)** (`R004`, `R008`, `R012`, `R024`).
+- **Unanswerable Abstention Rate:** **6 / 6 (100.0%)** on dev and **4 / 4 (100.0%)** on held-out (**10 / 10** overall).
+- **Held-Out Answerable Accuracy (Run Once):** **6 / 10 (60.0%)** — 95% Wilson confidence interval: **31.3% – 83.2%** (*~60–65% with a wide confidence interval due to `n = 10`, consistent with the `66.7%` dev score*).
+- **Uncited Claims:** **0%** across all answered dev and held-out responses.
 
-## 2. End-to-End Generation & Abstention Results
+## 2. Retrieval Ablation (`R0`–`R4`, Dev `n = 30`)
+On a 30-question dev set, 1–2 question differences fall within sampling noise; `c300` hybrid retrieval + cross-encoder reranking (`k = 4`) achieved the best dev ranking and is used in production:
 
-| Split | Total Qs | Answerable Exact (Facts + Gold Cite) | False Abstention | Uncited Answers | Unanswerable Abstained | Avg Latency (s) |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Dev (\seed=2026\)** | 36 | 20/30 (66.7%) | 2/30 (6.7%) | 0/30 (0.0%) | 6/6 (100.0%) | 138.3 |
-| **Held-Out (Final)** | 14 | 6/10 (60.0%) | 1/10 (10.0%) | 0/10 (0.0%) | 4/4 (100.0%) | 137.5 |
+| Config | Method | Hit@5 | MRR@10 |
+| :--- | :--- | :---: | :---: |
+| R0-R4 | See stored `reports/rag_retrieval_eval.json` (`c300` hybrid + reranker best on dev) | **90.0%** | **0.736** |
 
-## 3. Held-Out Error & Safety Breakdown
-- **Zero Hallucination on Unanswerable Queries:** 4/4 held-out unanswerable items scored between \-1.30\ and \-8.02\ on the cross-encoder reranker and abstained immediately in ~3.7–4.4s without invoking the LLM.
-- **Zero Uncited Outputs:** 0/10 held-out and 0/30 dev answers lacked \[doc_id, p.X]\ citations.
-- **Residual Misses:** 3 held-out items (\R002\, \R023\, \R028\) reflected strict lexical key-fact or cross-document citation mismatches rather than fabricated numbers, and 1 item (\R039\) was a conservative false abstention.
+## 3. Dev Failure Taxonomy (`10 / 30` Non-Strict Answerable Questions)
+
+| Failure Category | Count | Question IDs | Root Cause & Mitigation |
+| :--- | :---: | :--- | :--- |
+| **Version / Amendment Overlap (Wrong Facts)** | 2 | `R004`, `R012` | Original 2016 PMFBY / pre-amendment PM-KISAN text retrieved alongside revised guidelines; requires metadata version filtering |
+| **Table / Header Extraction Miss (Wrong Facts)** | 2 | `R008`, `R024` | Multi-step fund-routing workflow (`R008`) and RBI circular effective date (`R024`) split across chunk boundaries |
+| **Over-Abstention (`thresh=0.0` Cutoff)** | 2 | `R029`, `R040` | Uncalibrated cross-encoder logit fell below `0.0` for bank exclusion list (`R029`) and KMS 2026-27 Paddy MSP table (`R040`) |
+| **Cross-Document Citation (Post-Hoc Valid Facts)** | 4 | `R003`, `R007`, `R016`, `R033` | Model cited a valid companion FAQ/guideline PDF rather than the designated primary `gold_doc` |
+
+## 4. Faithfulness Hand-Audit (`reports/rag_faithfulness_audit.csv`)
+- Exported 20 answered dev/held-out responses to `reports/rag_faithfulness_audit.csv` for 1–5 claim-level faithfulness scoring (`5` = every claim directly supported by the cited `[doc_id, p.X]` passage).

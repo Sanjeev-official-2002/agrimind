@@ -13,7 +13,7 @@ SCHEMA = get_schema_prompt()
 GROUNDER = Grounder()
 
 FORBIDDEN_RE = re.compile(
-    r"\b(DROP|DELETE|UPDATE|INSERT|ALTER|CREATE|TRUNCATE|REPLACE|ATTACH|DETACH|COPY|EXPORT|IMPORT|PRAGMA|VACUUM|GRANT|REVOKE)\b",
+    r"\b(DROP|DELETE|UPDATE|INSERT|ALTER|CREATE|TRUNCATE|REPLACE|ATTACH|DETACH|COPY|READ_CSV|READ_CSV_AUTO|READ_PARQUET|READ_JSON|READ_TEXT|GLOB|EXPORT|IMPORT|PRAGMA|VACUUM|GRANT|REVOKE)\b",
     re.IGNORECASE,
 )
 
@@ -76,6 +76,12 @@ def generate_sql(question: str, model: str = DEFAULT_MODEL, use_few_shot: bool =
     return re.sub(r"```(?:sql)?|```", "", raw, flags=re.IGNORECASE).strip()
 
 def run_sql_agent(question: str, db_path: str = "agri.duckdb", model: str = DEFAULT_MODEL, use_few_shot: bool = False, max_retries: int = 0, use_grounding: bool = False) -> dict:
+
+    # Fast-path guard if user passes raw SQL directly (including file-read functions)
+    if re.match(r'^\s*(select|with|pragma|copy|drop|delete|update|insert|alter|truncate|create|attach|detach)\b', question, re.I):
+        ok_raw, reason_raw = validate_sql(question)
+        if not ok_raw:
+            return {'status': 'blocked', 'sql': question.strip(), 'reason': reason_raw, 'data': None}
     if FORBIDDEN_RE.search(question):
         return {"status": "blocked", "sql": None, "data": pd.DataFrame(), "reason": "Blocked unsafe user request"}
 
