@@ -1,6 +1,8 @@
-﻿import collections
+import collections
+import json
 import logging
 import time
+from datetime import datetime, timezone
 from pathlib import Path
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -11,7 +13,7 @@ from src.router.router import ask_agrimind
 logger = logging.getLogger("agrimind.api")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 
-app = FastAPI(title="AgriMind API", version="1.1.0")
+app = FastAPI(title="AgriMind API", version="1.2.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://127.0.0.1:8000", "http://localhost:8000"],
@@ -19,7 +21,9 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-UI_PATH = Path(__file__).resolve().parents[2] / "app" / "index.html"
+ROOT_DIR = Path(__file__).resolve().parents[2]
+UI_PATH = ROOT_DIR / "app" / "index.html"
+FEEDBACK_LOG = ROOT_DIR / "logs" / "routing_feedback.jsonl"
 RATE_LIMIT_MAX = 30
 RATE_LIMIT_WINDOW_S = 60.0
 _REQUEST_LOG: dict[str, collections.deque[float]] = collections.defaultdict(collections.deque)
@@ -27,6 +31,13 @@ _REQUEST_LOG: dict[str, collections.deque[float]] = collections.defaultdict(coll
 
 def reset_rate_limiter() -> None:
     _REQUEST_LOG.clear()
+
+
+def _client_ip(request: Request) -> str:
+    xff = request.headers.get("x-forwarded-for", "").strip()
+    if xff:
+        return xff.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
 
 
 class AskRequest(BaseModel):
@@ -40,10 +51,17 @@ class AskRequest(BaseModel):
         return v.strip()
 
 
+class FeedbackRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=500)
+    route: str = Field(..., min_length=1, max_length=64)
+    rating: int = Field(..., ge=-1, le=1)
+    comment: str = Field(default="", max_length=300)
+
+
 @app.middleware("http")
 async def rate_limit_and_log(request: Request, call_next):
     if request.url.path == "/ask":
-        ip = request.client.host if request.client else "unknown"
+        ip = _client_ip(request)
         now = time.monotonic()
         dq = _REQUEST_LOG[ip]
         while dq and (now - dq[0]) > RATE_LIMIT_WINDOW_S:
@@ -73,8 +91,23 @@ def index() -> str:
 def ask(req: AskRequest) -> dict:
     try:
         res = ask_agrimind(req.question)
-        logger.info("route=%s status=%s latency_s=%s", res.get("route"), res.get("status"), res.get("latency_s"))
+        logger.info("route=%s tools=%s status=%s latency_s=%s", res.get("route"), res.get("tools"), res.get("status"), res.get("latency_s"))
         return res
     except Exception:
         logger.exception("Unhandled error while processing /ask")
         raise HTTPException(status_code=500, detail="Internal processing error. Please rephrase and try again.")
+
+
+@app.post("/feedback")
+def feedback(req: FeedbackRequest) -> dict:
+    FEEDBACK_LOG.parent.mkdir(parents=True, exist_ok=True)
+    record = {
+        "ts": datetime.now(timezone.utc).isoformat(),
+        "question": req.question,
+        "route": req.route,
+        "rating": req.rating,
+        "comment": req.comment,
+    }
+    with open(FEEDBACK_LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps(record, ensure_ascii=False) + "\n")
+    return {"status": "logged"}

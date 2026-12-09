@@ -13,7 +13,7 @@ SCHEMA = get_schema_prompt()
 GROUNDER = Grounder()
 
 FORBIDDEN_RE = re.compile(
-    r"\b(DROP|DELETE|UPDATE|INSERT|ALTER|CREATE|TRUNCATE|REPLACE|ATTACH|DETACH|COPY|READ_CSV|READ_CSV_AUTO|READ_PARQUET|READ_JSON|READ_TEXT|GLOB|EXPORT|IMPORT|PRAGMA|VACUUM|GRANT|REVOKE)\b",
+    r"\b(DROP|DELETE|UPDATE|INSERT|ALTER|CREATE|TRUNCATE|REPLACE|ATTACH|DETACH|COPY|READ_CSV|READ_CSV_AUTO|READ_PARQUET|READ_JSON|READ_TEXT|GLOB|READ_CSV|READ_CSV_AUTO|READ_PARQUET|READ_JSON|READ_TEXT|GLOB|EXPORT|IMPORT|PRAGMA|READ_CSV|READ_CSV_AUTO|READ_PARQUET|READ_JSON|READ_TEXT|GLOB|VACUUM|GRANT|REVOKE)\b",
     re.IGNORECASE,
 )
 
@@ -78,7 +78,7 @@ def generate_sql(question: str, model: str = DEFAULT_MODEL, use_few_shot: bool =
 def run_sql_agent(question: str, db_path: str = "agri.duckdb", model: str = DEFAULT_MODEL, use_few_shot: bool = False, max_retries: int = 0, use_grounding: bool = False) -> dict:
 
     # Fast-path guard if user passes raw SQL directly (including file-read functions)
-    if re.match(r'^\s*(select|with|pragma|copy|drop|delete|update|insert|alter|truncate|create|attach|detach)\b', question, re.I):
+    if re.match(r'^\s*(select|with|pragma|READ_CSV|READ_CSV_AUTO|READ_PARQUET|READ_JSON|READ_TEXT|GLOB|copy|READ_CSV|READ_CSV_AUTO|READ_PARQUET|READ_JSON|READ_TEXT|GLOB|drop|delete|update|insert|alter|truncate|create|attach|detach)\b', question, re.I):
         ok_raw, reason_raw = validate_sql(question)
         if not ok_raw:
             return {'status': 'blocked', 'sql': question.strip(), 'reason': reason_raw, 'data': None}
@@ -95,7 +95,7 @@ def run_sql_agent(question: str, db_path: str = "agri.duckdb", model: str = DEFA
             return {"status": status, "sql": cand, "data": pd.DataFrame(), "reason": safe_or_reason}
         safe_sql = safe_or_reason
         try:
-            con = duckdb.connect(db_path, read_only=True)
+            con = duckdb.connect(db_path, read_only=True, config={"enable_external_access": False})
             df = con.execute(safe_sql).df()
             empty = df.empty or df.isna().all().all()
             if empty and use_grounding and attempt < max_retries:

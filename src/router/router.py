@@ -43,7 +43,7 @@ SQL_METRIC_RE = re.compile(
     re.I,
 )
 SUPPORTED_ENTITY_RE = re.compile(
-    r"\b(onion|pyaz|potato|aloo|tomato|tamatar|karnataka|maharashtra|tamil\s*nadu|belagavi|kolar|pune|nashik|bengaluru|mysuru|mandi|warehouse|fact_prices|fact_rainfall)\b",
+    r"\b(onion|pyaz|potato|aloo|tomato|tamatar|karnataka|maharashtra|tamil\s*nadu|belagavi|kolar|pune|nashik|bengaluru|mysuru|mandi|warehouse|fact_prices|fact_rainfall|by state|across states|all states)\b",
     re.I,
 )
 
@@ -181,6 +181,7 @@ def ask_agrimind(question: str, retriever=None) -> dict:
         ret = retriever if retriever is not None else _get_retriever()
         rag_res = answer_with_rag(q, ret, thresh=0.0)
         payload["sources"] = rag_res.get("sources", [])
+        payload["source_snippets"] = rag_res.get("source_snippets", [])
         payload["top_score"] = rag_res.get("top_score")
         if len(tools) == 1:
             payload["status"] = rag_res.get("status")

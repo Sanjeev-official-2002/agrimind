@@ -1,0 +1,13 @@
+{
+  "rows_raw": 424056,
+  "rows_clean": 411618,
+  "distinct_markets": 448,
+  "distinct_districts": 83,
+  "date_min": "2021-01-01",
+  "date_max": "2025-10-30",
+  "missing_date_or_price": 0,
+  "non_positive_price": 0,
+  "duplicates_removed": 12438,
+  "outliers_flagged": 1288,
+  "bad_minmax": 8
+}

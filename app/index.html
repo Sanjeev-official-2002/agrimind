@@ -71,5 +71,53 @@
       }
     }
   </script>
+
+<script>
+window._lastAsk = {question: "", route: ""};
+const _origFetch = window.fetch;
+window.fetch = async function(url, opts) {
+  const res = await _origFetch(url, opts);
+  if (typeof url === "string" && url.endsWith("/ask") && opts && opts.body) {
+    try {
+      const reqBody = JSON.parse(opts.body);
+      const clone = res.clone();
+      const data = await clone.json();
+      window._lastAsk = {question: reqBody.question || "", route: data.route || ""};
+      let box = document.getElementById("agrimind-audit-box");
+      if (!box) {
+        box = document.createElement("div");
+        box.id = "agrimind-audit-box";
+        box.style.cssText = "max-width:860px;margin:12px auto;padding:12px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;font-family:system-ui,sans-serif;font-size:13px;";
+        document.body.appendChild(box);
+      }
+      const snips = (data.source_snippets || []).map(s =>
+        `<div style="margin-top:6px;padding:8px;background:#fff;border-left:3px solid #16a34a;"><strong>[${s.doc_id}, p.${s.page}]</strong>: "${s.snippet}..."</div>`
+      ).join("");
+      box.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span><strong>Route:</strong> <code>${data.route || "n/a"}</code> | <strong>Status:</strong> <code>${data.status || "n/a"}</code></span>
+          <span>Rate routing:
+            <button onclick="sendRouteFeedback(1)" style="cursor:pointer;margin-left:4px;">&#128077;</button>
+            <button onclick="sendRouteFeedback(-1)" style="cursor:pointer;margin-left:4px;">&#128078;</button>
+            <span id="fb-ack" style="margin-left:6px;color:#15803d;"></span>
+          </span>
+        </div>
+        ${snips}
+      `;
+    } catch (e) {}
+  }
+  return res;
+};
+async function sendRouteFeedback(rating) {
+  if (!window._lastAsk.question) return;
+  await _origFetch("/feedback", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({question: window._lastAsk.question, route: window._lastAsk.route, rating})
+  });
+  const ack = document.getElementById("fb-ack");
+  if (ack) ack.textContent = "Saved";
+}
+</script>
 </body>
 </html>
