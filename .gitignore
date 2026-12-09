@@ -8,3 +8,7 @@ mlruns/
 # RAG rebuildable indexes
 data/index/*/faiss.index
 data/index/*/bm25.pkl
+
+mlflow.db
+data/synthetic/
+logs/
