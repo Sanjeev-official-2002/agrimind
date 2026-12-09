@@ -1,3 +1,4 @@
+import os
 import collections
 import json
 import logging
@@ -34,10 +35,9 @@ def reset_rate_limiter() -> None:
 
 
 def _client_ip(request: Request) -> str:
-    xff = request.headers.get("x-forwarded-for", "").strip()
-    if xff:
-        return xff.split(",")[0].strip()
-    return request.client.host if request.client else "unknown"
+    hops = [h.strip() for h in request.headers.get("x-forwarded-for", "").split(",") if h.strip()]
+    n = int(os.getenv("TRUSTED_PROXY_HOPS", "1"))
+    return hops[-n] if len(hops) >= n else (request.client.host if request.client else "unknown")
 
 
 class AskRequest(BaseModel):

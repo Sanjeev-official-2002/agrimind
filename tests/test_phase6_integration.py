@@ -65,13 +65,13 @@ def test_fastapi_proxy_aware_rate_limiting():
     reset_rate_limiter()
     # Client A hits rate limit behind X-Forwarded-For proxy
     for _ in range(RATE_LIMIT_MAX):
-        res = client.post("/ask", json={"question": "Who won the World Cup?"}, headers={"X-Forwarded-For": "203.0.113.10, 10.0.0.1"})
+        res = client.post("/ask", json={"question": "Who won the World Cup?"}, headers={"X-Forwarded-For": "203.0.113.10"})
         assert res.status_code == 200
-    limited = client.post("/ask", json={"question": "Who won the World Cup?"}, headers={"X-Forwarded-For": "203.0.113.10, 10.0.0.1"})
+    limited = client.post("/ask", json={"question": "Who won the World Cup?"}, headers={"X-Forwarded-For": "203.0.113.10"})
     assert limited.status_code == 429
 
     # Client B with a distinct X-Forwarded-For IP is not throttled by Client A
-    other_ip = client.post("/ask", json={"question": "Who won the World Cup?"}, headers={"X-Forwarded-For": "198.51.100.42, 10.0.0.1"})
+    other_ip = client.post("/ask", json={"question": "Who won the World Cup?"}, headers={"X-Forwarded-For": "198.51.100.42"})
     assert other_ip.status_code == 200
     reset_rate_limiter()
 
@@ -80,3 +80,25 @@ def test_fastapi_feedback_logging():
     fb = client.post("/feedback", json={"question": "Average rainfall by state in 2023", "route": "sql", "rating": 1, "comment": "Accurate"})
     assert fb.status_code == 200
     assert fb.json()["status"] == "logged"
+
+
+def test_fastapi_rate_limiter_blocks_xff_spoofing():
+    reset_rate_limiter()
+    # One client rotates a fake leftmost X-Forwarded-For IP on every request while trusted proxy appends 203.0.113.55
+    for i in range(RATE_LIMIT_MAX):
+        fake_prefix = f"198.51.100.{i + 1}"
+        res = client.post(
+            "/ask",
+            json={"question": "Who won the World Cup?"},
+            headers={"X-Forwarded-For": f"{fake_prefix}, 203.0.113.55"},
+        )
+        assert res.status_code == 200
+
+    # 31st request with another new fake prefix must still return 429
+    blocked = client.post(
+        "/ask",
+        json={"question": "Who won the World Cup?"},
+        headers={"X-Forwarded-For": "198.51.100.250, 203.0.113.55"},
+    )
+    assert blocked.status_code == 429
+    reset_rate_limiter()

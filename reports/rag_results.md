@@ -26,5 +26,12 @@ On a 30-question dev set, 1–2 question differences fall within sampling noise;
 | **Over-Abstention (`thresh=0.0` Cutoff)** | 2 | Medium | `R029`, `R040` | Model abstained on bank exclusion list (`R029`) and KMS 2026-27 Paddy MSP table (`R040`) |
 | **Cross-Document Citation (Post-Hoc Valid Facts)** | 4 | Low | `R003`, `R007`, `R016`, `R033` | Model cited a valid companion FAQ/guideline PDF rather than the designated primary `gold_doc` |
 
-## 4. Human Faithfulness Audit (`reports/rag_faithfulness_audit.csv`)
-- Exported 20 answered dev/held-out items (`qid`, `question`, `answer`, `cited_sources`) to `reports/rag_faithfulness_audit.csv` for manual 1–5 claim-level human scoring against the cited PDF pages (without using the local 8B model as an automated judge).
+## 4. Human Faithfulness Audit (`reports/rag_faithfulness_audit.csv`, `n = 20`)
+- **Completed Manual Audit (`n = 20` answered responses, scored 1–5 claim-by-claim against cited PDF pages):**
+  - **Mean Faithfulness Score:** **4.40 / 5.0**
+  - **Responses Scoring `>= 4`:** **19 / 20 (95.0%)**
+  - **Claim-by-Claim Findings on Automated `facts_ok=False` Items (`R004`, `R008`, `R012`, `R024`):** Manual inspection against the cited PDF pages confirmed that all four responses were faithful to the retrieved passages rather than hallucinated, failing strict automated string matching due to rubric/formatting artifacts:
+    - `R004` (score `4/5`): Cited `[amendment_to_og_converted, p.1]` accurately (*"second installment onwards"*), missing only the literal substring `"third"`.
+    - `R008` (score `4/5`): Cited `[revisedpm_kisanoperationalguidelines_english, p.11]` accurately (*"PFMS portal"*), failing due to a typo (`"pfims"`) and missing `"npci"` in `key_facts`.
+    - `R012` (score `5/5`): Cited `[pmfby_operational_guidelines, p.12]` accurately (`2.0%` Kharif, `1.5%` Rabi, `5%` Commercial/Horticultural), differing only in decimal formatting (`2.0%` vs `2%`).
+    - `R024` (score `5/5`): Cited `[rbi_kcc_master_directions_2026, p.1]` commencement clause (`January 01, 2027`) accurately, whereas `key_facts` checked the circular issue date (`June 19, 2026`).

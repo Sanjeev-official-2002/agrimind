@@ -26,13 +26,18 @@ def run_tfidf_baseline(all_qs):
 
 
 def main():
-    all_qs = json.load(open("eval/routing_questions.json", encoding="utf-8"))
+    if "--external" in sys.argv:
+        qs = json.load(open("eval/routing_external.json", encoding="utf-8"))
+        split = "external_blind"
+    else:
+        all_qs = json.load(open("eval/routing_questions.json", encoding="utf-8"))
     if "--baseline" in sys.argv:
         run_tfidf_baseline(all_qs)
         return
 
-    split = "heldout" if "--final" in sys.argv else "dev"
-    qs = [q for q in all_qs if q["split"] == split]
+    if "--external" not in sys.argv:
+        split = "heldout" if "--final" in sys.argv else "dev"
+        qs = [q for q in all_qs if q["split"] == split]
     conf, ok = collections.Counter(), 0
     for q in qs:
         pred = route(q["question"])
