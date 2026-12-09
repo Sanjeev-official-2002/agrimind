@@ -27,10 +27,10 @@ def run_tfidf_baseline(all_qs):
 
 def main():
     if "--external" in sys.argv:
-        qs = json.load(open("eval/routing_external.json", encoding="utf-8"))
+        qs = json.load(open("eval/routing_external.json", encoding="utf-8-sig"))
         split = "external_blind"
     else:
-        all_qs = json.load(open("eval/routing_questions.json", encoding="utf-8"))
+        all_qs = json.load(open("eval/routing_questions.json", encoding="utf-8-sig"))
     if "--baseline" in sys.argv:
         run_tfidf_baseline(all_qs)
         return

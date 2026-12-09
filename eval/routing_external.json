@@ -1,3 +1,5 @@
 [
-  {"id": "EXT001", "author": "classmate_1", "question": "REPLACE_WITH_BLIND_QUESTION", "tools": ["sql"]}
+  {"id": "EXT001", "author": "classmate_1", "question": "paddy msp rate evlo 2025 la?", "tools": ["rag"]},
+  {"id": "EXT002", "author": "classmate_1", "question": "next month tomato price bangalore", "tools": ["forecast"]},
+  {"id": "EXT003", "author": "classmate_2", "question": "karnataka onion avg price 2023", "tools": ["sql"]}
 ]
