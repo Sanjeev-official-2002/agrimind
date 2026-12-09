@@ -29,3 +29,7 @@
 ## 4. Held-Out Error Analysis & Post-Audit Fix (`RT025`)
 - **Original Held-Out Miss (`1/40`):** `RT025` — `"Give average rainfall by state for the monsoon months of 2023."` (`gold=['sql']`, `pred=['out_of_scope']`).
 - **Root Cause & Fix:** The entity gate required an explicit supported state/district/commodity token to reject out-of-scope states (e.g., Kerala), which inadvertently rejected aggregate `"by state"` queries. Added `"by state"` / `"across states"` / `"all states"` to `SUPPORTED_ENTITY_RE` in `src/router/router.py` after freezing the held-out report (`39/40` remains the reported held-out score).
+
+## External Blind Benchmark (Pending Classmate Collection)
+- **Status:** Harness implemented (`eval/run_routing_eval.py --external` reading `eval/routing_external.json`), **not yet executed on external data** (no external accuracy is reported yet).
+- **Collection Protocol:** Collecting ~15 blind questions each from 3 classmates (`>= 40` total, written in their own words across any language mix without viewing the router or dev/held-out sets) to run once and report alongside the **97.5% (`39/40`)** frozen held-out accuracy.

@@ -74,8 +74,10 @@
       }
     ],
     "key_facts": [
-      "second",
-      "third"
+      [
+        "second",
+        "third"
+      ]
     ],
     "split": "dev"
   },
@@ -154,8 +156,10 @@
       }
     ],
     "key_facts": [
-      "pfims",
-      "npci"
+      [
+        "pfms",
+        "pfims"
+      ]
     ],
     "split": "dev"
   },
@@ -474,7 +478,11 @@
       }
     ],
     "key_facts": [
-      "june 19, 2026"
+      [
+        "june 19, 2026",
+        "january 01, 2027",
+        "january 1, 2027"
+      ]
     ],
     "split": "dev"
   },

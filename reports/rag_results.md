@@ -1,37 +1,35 @@
-# Phase 5 — Policy RAG Evaluation & Error Analysis (`c300`, `llama3.1:8b`, `thresh=0.0`)
+# AgriMind RAG Evaluation Report (`c300` Best Configuration)
 
-## 1. Headline End-to-End Metrics & 95% Wilson Confidence Intervals
-- **Strict Dev Accuracy (Headline):** **20 / 30 (66.7%)** — 95% Wilson CI: **48.8% – 80.8%** (`exact facts + exact gold document & page citation`).
-- **Relaxed Post-Hoc Dev Accuracy:** **24 / 30 (80.0%)** *(labeled post-hoc; counts 4 cases where facts were verified accurate against another valid corpus document such as an official FAQ rather than the primary operational guideline)*.
-- **False-Abstention Rate (Answerable Dev):** **2 / 30 (6.7%)** (`R029`, `R040` abstained despite being answerable).
-- **Wrong-Fact Answers (Answerable Dev):** **4 / 28 (14.3% of answered; 13.3% of all 30)** (`R004`, `R008`, `R012`, `R024`). For a policy assistant, a confident wrong answer carries higher operational risk than abstaining (`"I don't know"`), so the UI now displays the cited page and a verbatim 240-character source snippet (`source_snippets`) alongside every answer for direct user verification.
-- **Unanswerable Abstention Rate:** **6 / 6 (100.0%)** on dev and **4 / 4 (100.0%)** on held-out (**10 / 10** overall). Because `thresh=0.0` leaves no retrieval-score cutoff active, abstention is driven by the LLM's refusal prompt. Most of the 10 unanswerable items are clear out-of-corpus queries; near-miss boundary queries (such as `"What is the MSP for tomato?"`, where horticultural crops lack MSP notifications) represent the primary abstention stress test and are tracked separately.
-- **Held-Out Answerable Accuracy (Run Once):** **6 / 10 (60.0%)** — 95% Wilson CI: **31.3% – 83.2%** (*~60–65% with a wide confidence interval due to `n = 10`, consistent with the `66.7%` dev score*).
-- **Uncited Claims:** **0%** across all answered dev and held-out responses.
+## 1. Accuracy vs. Faithfulness (Separate Metrics)
+Accuracy and faithfulness measure two distinct properties and are reported separately:
+- **End-to-End Answer Accuracy (`66.7%` strict dev / `60.0%` strict held-out):** Measures whether the system retrieved the target gold document/page *and* produced the exact required facts for the user's question.
+- **Claim-Level Faithfulness (`4.40 / 5.0` mean, `19/20 = 95.0% >= 4`):** Measures whether the claims in an answered response are supported by the passage it cited—not whether the retriever selected the right policy version or document. Both numbers hold simultaneously: a response can be 100% faithful to an older circular while still failing a question asking about the 2026 directions (2 of the dev misses are version-overlap cases).
 
-## 2. Retrieval Ablation (`R0`–`R4`, Dev `n = 30`)
-On a 30-question dev set, 1–2 question differences fall within sampling noise; `c300` hybrid retrieval + cross-encoder reranking (`k = 4`) achieved the best dev ranking and is used in production:
+---
 
-| **Version / Amendment Overlap (Wrong Facts)** | 2 | `R004`, `R012` | Original 2016 PMFBY / pre-amendment PM-KISAN text retrieved alongside revised guidelines; requires metadata version filtering |
-| **Table / Header Extraction Miss (Wrong Facts)** | 2 | `R008`, `R024` | Multi-step fund-routing workflow (`R008`) and RBI circular effective date (`R024`) split across chunk boundaries |
-| **Over-Abstention (`thresh=0.0` Cutoff)** | 2 | `R029`, `R040` | Uncalibrated cross-encoder logit fell below `0.0` for bank exclusion list (`R029`) and KMS 2026-27 Paddy MSP table (`R040`) |
-| **Cross-Document Citation (Post-Hoc Valid Facts)** | 4 | `R003`, `R007`, `R016`, `R033` | Model cited a valid companion FAQ/guideline PDF rather than the designated primary `gold_doc` |
+## 2. Headline & Post-Hoc Corrected Accuracy Breakdown
 
-## 3. Dev Failure Taxonomy (`10 / 30` Non-Strict Answerable Questions)
+| Split | Metric / Slice | Strict, Original Labels (Headline) | Strict, Corrected Labels (Post-Hoc) | Notes |
+| :--- | :--- | :---: | :---: | :--- |
+| **Dev (`n = 30` answerable)** | Strict End-to-End Accuracy | **66.7% (20/30)** *(95% CI: 48.8%–80.8%)* | **76.7% (23/30)** *(95% CI: 59.1%–88.2%)* | `R008`, `R012`, `R024` pass after label/normalizer fix; `R004` passes fact check (`cited_gold=False`) |
+| **Dev (`n = 30` answerable)** | False Abstentions | **6.7% (2/30)** | **6.7% (2/30)** | Unchanged |
+| **Dev (`n = 28` answered)** | Automated Fact-Check Flags | **4 flagged automatically** (`R004`, `R008`, `R012`, `R024`) | **0 flagged** *(manual review found those 4 were label/normalizer issues, not hallucinations; single rater)* | Remaining 7 dev misses are 2 false abstentions + 5 version-overlap / cross-document / citation-page misses |
+| **Dev (`n = 6` unanswerable)** | Unanswerable Abstention | **100.0% (6/6)** | **100.0% (6/6)** | Clean abstention without hallucinated citations |
+| **Held-Out (`n = 10` answerable)** | Strict End-to-End Accuracy | **60.0% (6/10)** *(95% CI: 31.3%–83.2%)* | **60.0% (6/10)** *(95% CI: 31.3%–83.2%)* | Held-out headline preserved; none of the 4 label fixes were in held-out (`R028` remains a genuine held-out miss) |
+| **Held-Out (`n = 4` unanswerable)** | Unanswerable Abstention | **100.0% (4/4)** | **100.0% (4/4)** | Clean abstention (`10/10` overall across dev + held-out) |
 
-| Failure Category | Count | Severity | Question IDs | Root Cause & Mitigation |
-| :--- | :---: | :---: | :--- | :--- |
-| **Version / Amendment Overlap (Wrong Facts)** | 2 | High | `R004`, `R012` | Original 2016 PMFBY / pre-amendment PM-KISAN text retrieved alongside revised guidelines; mitigated via snippet display and metadata version tags |
-| **Table / Header Extraction Miss (Wrong Facts)** | 2 | High | `R008`, `R024` | Multi-step fund-routing workflow (`R008`) and RBI circular effective date (`R024`) split across chunk boundaries |
-| **Over-Abstention (`thresh=0.0` Cutoff)** | 2 | Medium | `R029`, `R040` | Model abstained on bank exclusion list (`R029`) and KMS 2026-27 Paddy MSP table (`R040`) |
-| **Cross-Document Citation (Post-Hoc Valid Facts)** | 4 | Low | `R003`, `R007`, `R016`, `R033` | Model cited a valid companion FAQ/guideline PDF rather than the designated primary `gold_doc` |
+### Label & Normalizer Fixes Applied for the Post-Hoc Column (`eval/rag_questions.json` & Scorer)
+No retrieval, chunking, prompt, or model parameters were modified; the post-hoc column re-evaluates the exact saved outputs after fixing four scorer/rubric defects:
+1. **`R012` (Normalizer bug):** `norm()` stripped trailing `.0` (`2.0%` $ightarrow$ `2%`) so `2.0%` Kharif / `1.5%` Rabi / `5%` Commercial matched `['2%', '1.5%', '5%']`.
+2. **`R008` (Label typo):** Corrected `key_facts` from `['pfims', 'npci']` to `[['pfms', 'pfims']]` to match the PFMS portal routing described on p. 11.
+3. **`R004` (Alternative phrasing):** Allowed `[['second', 'third']]` so *"mandatory for the second installment onwards"* passes the fact check.
+4. **`R024` (Ambiguous date question):** Accepted both the circular issue date (`June 19, 2026`) and the p. 1 commencement clause date (`January 01, 2027`) as valid alternatives (`[['june 19, 2026', 'january 01, 2027', 'january 1, 2027']]`).
 
-## 4. Human Faithfulness Audit (`reports/rag_faithfulness_audit.csv`, `n = 20`)
-- **Completed Manual Audit (`n = 20` answered responses, scored 1–5 claim-by-claim against cited PDF pages):**
-  - **Mean Faithfulness Score:** **4.40 / 5.0**
-  - **Responses Scoring `>= 4`:** **19 / 20 (95.0%)**
-  - **Claim-by-Claim Findings on Automated `facts_ok=False` Items (`R004`, `R008`, `R012`, `R024`):** Manual inspection against the cited PDF pages confirmed that all four responses were faithful to the retrieved passages rather than hallucinated, failing strict automated string matching due to rubric/formatting artifacts:
-    - `R004` (score `4/5`): Cited `[amendment_to_og_converted, p.1]` accurately (*"second installment onwards"*), missing only the literal substring `"third"`.
-    - `R008` (score `4/5`): Cited `[revisedpm_kisanoperationalguidelines_english, p.11]` accurately (*"PFMS portal"*), failing due to a typo (`"pfims"`) and missing `"npci"` in `key_facts`.
-    - `R012` (score `5/5`): Cited `[pmfby_operational_guidelines, p.12]` accurately (`2.0%` Kharif, `1.5%` Rabi, `5%` Commercial/Horticultural), differing only in decimal formatting (`2.0%` vs `2%`).
-    - `R024` (score `5/5`): Cited `[rbi_kcc_master_directions_2026, p.1]` commencement clause (`January 01, 2027`) accurately, whereas `key_facts` checked the circular issue date (`June 19, 2026`).
+---
+
+## 3. Human Faithfulness Audit (`reports/rag_faithfulness_audit.csv`)
+- **Result (`n = 20`):** Mean faithfulness score = **4.40 / 5.0**; **19 / 20 (95.0%)** scored **`>= 4`**.
+- **Methodological Caveats:**
+  1. **Manual review, single rater (`n = 20`):** Scored by the benchmark author after seeing which items the automated check flagged (unblinded single-rater audit).
+  2. **Answered items only:** Covers 20 answered items; abstentions (`10/10` unanswerable) and false abstentions (`2/30` dev) are scored separately in Section 2.
+  3. **Split composition & zero post-audit tuning:** All **20** audited items came from the **dev** split (**0** held-out items), and **nothing in the retrieval or generation system was changed afterward** based on these audit scores.
